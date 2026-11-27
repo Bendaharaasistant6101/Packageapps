@@ -16,17 +16,39 @@
         }
         .sugest-box::-webkit-scrollbar { width: 6px; }
         .sugest-box::-webkit-scrollbar-thumb { background-color: rgba(156, 163, 175, 0.5); border-radius: 4px; }
+        /* ===== Menu bar gaya aplikasi desktop ===== */
+        #menuBar { display: flex; align-items: stretch; flex-wrap: wrap; background: #a9a9fb; border-bottom: 1px solid #8585d6; font-family: Tahoma, "Segoe UI", Verdana, sans-serif; font-size: 12px; color: #000; user-select: none; position: relative; z-index: 70; }
+        #menuBar .mb-top { position: relative; }
+        #menuBar .mb-top.hidden { display: none; }
+        #menuBar .mb-label { padding: 4px 10px; cursor: default; border: 1px solid transparent; }
+        #menuBar .mb-label:hover, #menuBar .mb-top.open > .mb-label { background: #e6e6ff; border-color: #6f6fc8; }
+        #menuBar .mb-label.menu-aktif { font-weight: bold; }
+        #menuBar .mb-drop, #menuBar .mb-sub { display: none; position: absolute; z-index: 80; min-width: 230px; padding: 2px 0; background: #f4f4f4 linear-gradient(to right, #a9a9fb 0, #a9a9fb 24px, #f4f4f4 24px); border: 1px solid #8e8e8e; box-shadow: 2px 3px 5px rgba(0,0,0,.35); }
+        #menuBar .mb-drop { left: 0; top: 100%; }
+        #menuBar .mb-sub { left: 100%; top: -3px; min-width: 270px; }
+        #menuBar .mb-top.open > .mb-drop, #menuBar .mb-item.open > .mb-sub { display: block; }
+        #menuBar .mb-item { position: relative; padding: 4px 26px 4px 32px; white-space: nowrap; cursor: default; border: 1px solid transparent; }
+        #menuBar .mb-item.hidden { display: none; }
+        #menuBar .mb-item:hover, #menuBar .mb-item.open { background: #ffb877; border-color: #e58d3d; }
+        #menuBar .mb-item.menu-aktif { font-weight: bold; }
+        #menuBar .mb-item.has-sub::after { content: "\25B8"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; }
+        #menuBar .mb-sep { height: 1px; margin: 3px 3px 3px 28px; background: #b3b3b3; }
+        @media (max-width: 640px) {
+            #menuBar .mb-drop { min-width: 0; width: max-content; max-width: 92vw; }
+            #menuBar .mb-sub { position: static; box-shadow: none; border: 0; margin-left: 14px; min-width: 0; background: #ececec; }
+            #menuBar .mb-item { white-space: normal; }
+        }
     </style>
 </head>
 <body class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 font-sans min-h-screen flex items-center justify-center p-4">
     <div id="areaCetakStruk" class="hidden p-4 bg-white text-black text-xs leading-tight"></div>
-
+    
     <!-- LANDING PAGE -->
     <div id="landingPage" class="bg-white/10 backdrop-blur-xl p-10 rounded-3xl shadow-2xl border border-white/20 max-w-sm w-full text-center flex flex-col items-center justify-center no-print">
-        <div class="w-20 h-20 bg-gradient-to-tr from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center text-4xl shadow-lg mb-6 animate-pulse">📦</div>
+        <div class="w-20 h-20 bg-gradient-to-tr from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center text-4xl shadow-lg mb-6 animate-pulse">  📦  </div>
         <h1 class="text-3xl font-black text-white tracking-tight mb-2">Package Apps</h1>
         <p class="text-xs text-indigo-200 font-medium mb-8 px-4">Sistem Manajemen Pengarsipan Paket Terpadu Pesantren.</p>
-        <button onclick="pilihMenuAwal()" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-black px-6 py-3.5 rounded-2xl text-sm shadow-xl transition transform scale-[1.02]">Mulai Sistem ➔</button>
+        <button onclick="pilihMenuAwal()" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-black px-6 py-3.5 rounded-2xl text-sm shadow-xl transition transform scale-[1.02]">Mulai Sistem  ➔  </button>
     </div>
 
     <!-- PORTAL PAGE -->
@@ -34,22 +56,22 @@
         <h2 class="text-xl font-bold text-white mb-6 tracking-wide">PILIH PORTAL AKSES</h2>
         <div class="grid grid-cols-1 gap-4">
             <button onclick="bukaPortalPublik()" class="p-5 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-lg transition flex flex-col items-center gap-2 transform hover:scale-[1.01]">
-                <span class="text-3xl">🔍</span>
+                <span class="text-3xl">  🔍  </span>
                 <span class="text-sm">Portal Cari Paket Mandiri (Santri / Guru)</span>
             </button>
             <button onclick="bukaModalLoginAdmin()" class="p-5 bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-700 hover:to-slate-900 text-white font-bold rounded-2xl shadow-lg transition flex flex-col items-center gap-2 transform hover:scale-[1.01]">
-                <span class="text-3xl">🔐</span>
+                <span class="text-3xl">  🔐  </span>
                 <span class="text-sm">Login Akun Admin / Petugas</span>
             </button>
         </div>
-        <button onclick="kembaliKeLanding()" class="mt-6 text-xs text-slate-300 hover:text-white transition underline">➔ Kembali Ke Beranda</button>
+        <button onclick="kembaliKeLanding()" class="mt-6 text-xs text-slate-300 hover:text-white transition underline">  ➔  Kembali Ke Beranda</button>
     </div>
 
     <!-- PORTAL PUBLIK (CARI MANDIRI) -->
     <div id="portalPublik" class="hidden bg-slate-900/90 backdrop-blur-2xl rounded-3xl shadow-2xl w-full max-w-2xl p-8 border border-slate-700/50 text-white no-print">
         <div class="flex justify-between items-center border-b border-slate-700 pb-4 mb-6">
             <div>
-                <h2 class="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">🔍 PENCARIAN PAKET MANDIRI</h2>
+                <h2 class="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">  🔍  PENCARIAN PAKET MANDIRI</h2>
                 <p class="text-[10px] text-slate-400">Silakan masukkan stambuk atau nama Anda untuk melacak paket.</p>
             </div>
             <button onclick="kembaliKePortal()" class="text-xs bg-slate-800 border border-slate-700 px-4 py-1.5 rounded-xl font-bold text-slate-300 hover:bg-slate-700">Kembali</button>
@@ -60,68 +82,75 @@
         </div>
         <div id="boxHasilPublik" class="space-y-3 max-h-[350px] overflow-y-auto hidden pr-1"></div>
         <div id="areaHistoryPublik" class="mt-4 pt-4 border-t border-slate-700 hidden">
-            <button onclick="bukaModalHistoryPublik()" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 text-xs font-bold py-2.5 rounded-xl transition">📜 Lihat Riwayat Paket yang Sudah Diambil</button>
+            <button onclick="bukaModalHistoryPublik()" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 text-xs font-bold py-2.5 rounded-xl transition">  📜  Lihat Riwayat Paket yang Sudah Diambil </button>
             <div class="mt-4 flex justify-end">
                 <button onclick="konfirmasiSelesaiCariPublik()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2 rounded-xl text-xs shadow-md transition">OK (Selesai)</button>
             </div>
         </div>
     </div>
 
-    <!-- MAIN DASHBOARD UTAMA (SIDEBAR + KONTEN) -->
-    <div id="mainDashboard" class="hidden bg-white rounded-3xl shadow-2xl w-full max-w-7xl h-[92vh] flex overflow-hidden text-gray-800 no-print">
-
-        <!-- SIDEBAR -->
-        <aside class="w-52 shrink-0 bg-slate-50 border-r p-3 flex flex-col gap-3 overflow-y-auto text-xs">
-            <div class="text-center pb-2 border-b">
-                <div class="text-2xl">📦</div>
-                <p class="font-black text-sm text-slate-900">Package Apps</p>
-            </div>
-            <div>
-                <p class="text-[10px] font-black text-slate-400 mb-1 tracking-wider">SANTRI</p>
-                <div class="flex flex-col gap-1">
-                    <button onclick="switchTab('navTabInput')" id="navTabInput" class="text-left px-3 py-2 bg-indigo-600 text-white font-bold rounded-xl">📥 Input Paket</button>
-                    <button onclick="switchTab('navTabAmbil')" id="navTabAmbil" class="text-left px-3 py-2 bg-gray-200 text-gray-700 font-bold rounded-xl">📤 Pengambilan</button>
+    <!-- MAIN DASHBOARD UTAMA -->
+    <div id="mainDashboard" class="hidden bg-white rounded-3xl shadow-2xl w-full max-w-6xl p-6 h-[90vh] flex flex-col text-gray-800 no-print">
+        <!-- MENU BAR (gaya aplikasi desktop) -->
+        <div id="menuBar" class="no-print -mx-6 -mt-6 mb-3 rounded-t-3xl px-3">
+            <div class="mb-top" id="menuFile">
+                <div class="mb-label">File</div>
+                <div class="mb-drop">
+                    <div class="mb-item" onclick="tutupSemuaMenu(); bukaGantiPassword()">0101. Ganti Password Saya</div>
+                    <div class="mb-sep"></div>
+                    <div class="mb-item" onclick="tutupSemuaMenu(); keluarSistem()">0102. Keluar</div>
                 </div>
             </div>
-            <div>
-                <p class="text-[10px] font-black text-slate-400 mb-1 tracking-wider">GURU</p>
-                <div class="flex flex-col gap-1">
-                    <button onclick="switchTab('navTabInputGuru')" id="navTabInputGuru" class="text-left px-3 py-2 bg-gray-200 text-gray-700 font-bold rounded-xl">📥 Input Paket</button>
-                    <button onclick="switchTab('navTabAmbilGuru')" id="navTabAmbilGuru" class="text-left px-3 py-2 bg-gray-200 text-gray-700 font-bold rounded-xl">📤 Pengambilan</button>
+            <div class="mb-top" id="menuOperasional">
+                <div class="mb-label">Operasional</div>
+                <div class="mb-drop">
+                    <div class="mb-item has-sub">0311. Paket Santri
+                        <div class="mb-sub">
+                            <div class="mb-item" id="navTabInput" data-judul="031101. Input Paket Santri" onclick="tutupSemuaMenu(); switchTab('navTabInput')">031101. Input Paket Santri</div>
+                            <div class="mb-item" id="navTabAmbil" data-judul="031102. Pengambilan Paket Santri" onclick="tutupSemuaMenu(); switchTab('navTabAmbil')">031102. Pengambilan Paket Santri</div>
+                        </div>
+                    </div>
+                    <div class="mb-item has-sub">0312. Paket Guru
+                        <div class="mb-sub">
+                            <div class="mb-item" id="navTabInputGuru" data-judul="031201. Input Paket Guru" onclick="tutupSemuaMenu(); switchTab('navTabInputGuru')">031201. Input Paket Guru</div>
+                            <div class="mb-item" id="navTabAmbilGuru" data-judul="031202. Pengambilan Paket Guru" onclick="tutupSemuaMenu(); switchTab('navTabAmbilGuru')">031202. Pengambilan Paket Guru</div>
+                        </div>
+                    </div>
+                    <div class="mb-item hidden" id="navTabAnonim" data-judul="0313. Unknown Package" onclick="tutupSemuaMenu(); switchTab('navTabAnonim')">0313. Unknown Package</div>
                 </div>
             </div>
-            <div>
-                <p class="text-[10px] font-black text-slate-400 mb-1 tracking-wider">LAPORAN</p>
-                <div class="flex flex-col gap-1">
-                    <button onclick="switchTab('navTabAnalisis')" id="navTabAnalisis" class="text-left px-3 py-2 bg-gray-200 text-gray-700 font-bold rounded-xl">📊 Analisis Grafik</button>
-                    <button onclick="switchTab('navTabAudit')" id="navTabAudit" class="text-left px-3 py-2 bg-gray-200 text-gray-700 font-bold rounded-xl">📜 Log Audit</button>
+            <div class="mb-top" id="menuLaporan">
+                <div class="mb-label">Laporan</div>
+                <div class="mb-drop">
+                    <div class="mb-item" id="navTabAnalisis" data-judul="0411. Analisis Grafik" onclick="tutupSemuaMenu(); switchTab('navTabAnalisis')">0411. Analisis Grafik</div>
+                    <div class="mb-item" id="navTabAudit" data-judul="0412. Log Audit" onclick="tutupSemuaMenu(); switchTab('navTabAudit')">0412. Log Audit</div>
                 </div>
             </div>
-            <div id="groupAnonim" class="hidden">
-                <p class="text-[10px] font-black text-slate-400 mb-1 tracking-wider">UNKNOWN PACKAGE</p>
-                <div class="flex flex-col gap-1">
-                    <button onclick="switchTab('navTabAnonim')" id="navTabAnonim" class="text-left px-3 py-2 bg-gray-200 text-gray-700 font-bold rounded-xl">🕵️ Unknown Package</button>
+            <div class="mb-top hidden" id="menuPengaturan">
+                <div class="mb-label">Pengaturan</div>
+                <div class="mb-drop">
+                    <div class="mb-item hidden" id="navTabUsers" data-judul="0511. Kelola Akun" onclick="tutupSemuaMenu(); switchTab('navTabUsers')">0511. Kelola Akun</div>
+                    <div class="mb-item hidden" id="navTabKop" data-judul="0512. Pengaturan Kop Surat" onclick="tutupSemuaMenu(); switchTab('navTabKop')">0512. Pengaturan Kop Surat</div>
                 </div>
             </div>
-            <div id="groupAdmin" class="hidden">
-                <p class="text-[10px] font-black text-slate-400 mb-1 tracking-wider">ADMIN</p>
-                <div class="flex flex-col gap-1">
-                    <button onclick="switchTab('navTabKop')" id="navTabKop" class="text-left px-3 py-2 bg-gray-200 text-gray-700 font-bold rounded-xl">🖨️ Kelola Kop</button>
-                    <button onclick="switchTab('navTabUsers')" id="navTabUsers" class="text-left px-3 py-2 bg-gray-200 text-gray-700 font-bold rounded-xl">👥 Akun & Password</button>
+            <div class="mb-top" id="menuHelp">
+                <div class="mb-label">Help</div>
+                <div class="mb-drop">
+                    <div class="mb-item" onclick="tutupSemuaMenu(); tentangAplikasi()">0901. Tentang Aplikasi</div>
                 </div>
-            </div>
-            <button onclick="keluarSistem()" class="mt-auto bg-red-500 hover:bg-red-600 text-white font-bold px-3 py-2 rounded-xl">🔒 Keluar</button>
-        </aside>
-
-        <!-- AREA KONTEN -->
-        <div class="flex-1 min-w-0 p-5 flex flex-col min-h-0">
-        <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-2">
-            <div>
-                <h2 class="text-xl font-black tracking-tight text-slate-900">📦 Package Apps Dashboard</h2>
-                <p class="text-[11px] text-indigo-600 font-medium">Operator Piket: <span id="namaPetugasLabel" class="font-bold text-amber-600"></span> (<span id="roleLabel" class="uppercase text-gray-500 font-bold"></span>)</p>
             </div>
         </div>
-
+        <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-2">
+            <div>
+                <h2 class="text-xl font-black tracking-tight text-slate-900">  📦  Package Apps Dashboard</h2>
+                <p class="text-[11px] text-indigo-600 font-medium">Operator Piket: <span id="namaPetugasLabel" class="font-bold text-amber-600"></span> (<span id="roleLabel" class="uppercase text-gray-500 font-bold"></span>)</p>
+                <p class="text-[11px] text-gray-500 font-medium">Halaman: <span id="judulHalamanAktif" class="font-bold text-slate-700">-</span></p>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+                <button onclick="keluarSistem()" class="bg-red-500 text-white font-bold px-3 py-2 rounded-xl">  🔒  Keluar</button>
+            </div>
+        </div>
+        
         <!-- STATISTIK UTAMA -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center mb-3">
             <div class="bg-blue-50 rounded-xl p-2.5"><p class="text-[9px] font-bold text-blue-600">TOTAL PAKET</p><p id="statTotal" class="text-lg font-black text-blue-950">0</p></div>
@@ -131,9 +160,9 @@
         </div>
         <!-- BANNER PAKET MENUMPUK -->
         <div id="bannerMenumpuk" class="hidden mb-3 px-3 py-2 rounded-xl bg-red-50 border border-red-300 text-red-800 text-[11px] font-bold"><span id="teksBannerMenumpuk"></span></div>
-
-        <!-- TAB: INPUT PAKET SANTRI -->
-        <div id="kontenTabInput" class="space-y-4 flex-grow flex flex-col overflow-hidden min-h-0">
+        
+        <!-- TAB 1: INPUT PAKET SANTRI -->
+        <div id="kontenTabInput" class="space-y-4 flex-grow flex flex-col overflow-hidden">
             <div id="boxFormInputBatas" class="bg-slate-50 p-4 rounded-2xl border">
                 <form id="formPaket" onsubmit="simpanPaketBaru(event)" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
                     <input type="text" id="stambuk" placeholder="Klik 2x / Ketik Stambuk + Enter" required onchange="cekStambukOtomatis()" ondblclick="bukaCtrlFSantri()" onkeydown="pindahInput(event, 'jenis_paket')" class="p-2 border-2 border-blue-400 bg-blue-50 rounded-md font-bold text-center placeholder-blue-600 focus:outline-none focus:border-blue-600">
@@ -176,8 +205,8 @@
             </div>
         </div>
 
-        <!-- TAB: INPUT PAKET GURU -->
-        <div id="kontenTabInputGuru" class="hidden space-y-4 flex-grow flex flex-col overflow-hidden min-h-0">
+        <!-- TAB 1.5: INPUT PAKET GURU -->
+        <div id="kontenTabInputGuru" class="hidden space-y-4 flex-grow flex flex-col overflow-hidden">
             <div class="bg-slate-50 p-4 rounded-2xl border relative">
                 <form id="formPaketGuru" onsubmit="simpanPaketGuruBaru(event)" class="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs">
                     <div class="relative col-span-1 md:col-span-2">
@@ -218,16 +247,16 @@
             </div>
         </div>
 
-        <!-- TAB: PENGAMBILAN SANTRI -->
-        <div id="kontenTabAmbil" class="hidden space-y-3 flex-grow flex flex-col overflow-hidden min-h-0">
+        <!-- TAB 2: PENGAMBILAN SANTRI -->
+        <div id="kontenTabAmbil" class="hidden space-y-3 flex-grow flex flex-col overflow-hidden">
             <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-50 p-3 rounded-xl border">
-                <div class="flex flex-wrap items-center gap-3 text-xs">
-                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">📅 Tanggal:</label> <input type="date" id="filterTanggalInput" onchange="jalankanFilterDashboardAmbil()" class="p-1.5 border rounded-lg bg-white font-medium"> </div>
-                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">📌 Status:</label> <select id="filterStatusInput" onchange="jalankanFilterDashboardAmbil()" class="p-1.5 border rounded-lg bg-white font-bold text-slate-700 focus:outline-none"> <option value="Semua">Semua Status</option> <option value="Belum Diambil">Belum Diambil</option> <option value="Sudah Diambil">Sudah Diambil</option> </select> </div>
-                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">🔍 Cari:</label> <input type="text" id="cariDashboardAmbil" placeholder="Ketik nama / stambuk..." oninput="jalankanFilterDashboardAmbil()" class="p-1.5 border-2 border-indigo-400 rounded-lg bg-white font-bold w-48 placeholder-gray-400 focus:outline-none focus:border-indigo-600"> </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs"> 
+                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  📅  Tanggal:</label> <input type="date" id="filterTanggalInput" onchange="jalankanFilterDashboardAmbil()" class="p-1.5 border rounded-lg bg-white font-medium"> </div>
+                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  📌  Status:</label> <select id="filterStatusInput" onchange="jalankanFilterDashboardAmbil()" class="p-1.5 border rounded-lg bg-white font-bold text-slate-700 focus:outline-none"> <option value="Semua">Semua Status</option> <option value="Belum Diambil">Belum Diambil</option> <option value="Sudah Diambil">Sudah Diambil</option> </select> </div>
+                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  🔍  Cari:</label> <input type="text" id="cariDashboardAmbil" placeholder="Ketik nama / stambuk..." oninput="jalankanFilterDashboardAmbil()" class="p-1.5 border-2 border-indigo-400 rounded-lg bg-white font-bold w-48 placeholder-gray-400 focus:outline-none focus:border-indigo-600"> </div>
                     <button onclick="resetSemuaFilterAmbil()" class="bg-gray-500 text-white px-2.5 py-1.5 rounded-lg font-bold">Reset Filter</button>
                 </div>
-                <button onclick="eksporKeExcel('siswa')" class="bg-emerald-700 text-white text-xs px-3 py-1.5 rounded-lg font-bold">📥 Ekspor Paket Santri ke Excel (.xlsx)</button>
+                <button onclick="eksporKeExcel('siswa')" class="bg-emerald-700 text-white text-xs px-3 py-1.5 rounded-lg font-bold">  📥  Ekspor Paket Santri ke Excel (.xlsx)</button>
             </div>
             <div class="overflow-auto border rounded-xl flex-grow">
                 <table class="w-full text-left text-[11px] border-collapse min-w-[2200px] table-fixed">
@@ -255,16 +284,16 @@
             </div>
         </div>
 
-        <!-- TAB: PENGAMBILAN GURU -->
-        <div id="kontenTabAmbilGuru" class="hidden space-y-3 flex-grow flex flex-col overflow-hidden min-h-0">
+        <!-- TAB 2.5: PENGAMBILAN GURU -->
+        <div id="kontenTabAmbilGuru" class="hidden space-y-3 flex-grow flex flex-col overflow-hidden">
             <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-50 p-3 rounded-xl border text-xs">
                 <div class="flex flex-wrap items-center gap-3">
-                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">📅 Tanggal:</label> <input type="date" id="filterTanggalGuru" onchange="renderTabelAmbilGuru()" class="p-1.5 border rounded-lg bg-white font-medium"> </div>
-                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">📌 Status:</label> <select id="filterStatusGuru" onchange="renderTabelAmbilGuru()" class="p-1.5 border rounded-lg bg-white font-bold text-purple-800 focus:outline-none"> <option value="Semua">Semua Status</option> <option value="Belum Diambil">Belum Diambil</option> <option value="Sudah Diambil">Sudah Diambil</option> </select> </div>
-                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">🔍 Cari:</label> <input type="text" id="cariAmbilGuruInput" placeholder="Ketik nama guru..." oninput="renderTabelAmbilGuru()" class="p-1.5 border-2 border-purple-400 rounded-lg bg-white font-bold w-48 placeholder-gray-400 focus:outline-none"> </div>
+                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  📅  Tanggal:</label> <input type="date" id="filterTanggalGuru" onchange="renderTabelAmbilGuru()" class="p-1.5 border rounded-lg bg-white font-medium"> </div>
+                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  📌  Status:</label> <select id="filterStatusGuru" onchange="renderTabelAmbilGuru()" class="p-1.5 border rounded-lg bg-white font-bold text-purple-800 focus:outline-none"> <option value="Semua">Semua Status</option> <option value="Belum Diambil">Belum Diambil</option> <option value="Sudah Diambil">Sudah Diambil</option> </select> </div>
+                    <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  🔍  Cari:</label> <input type="text" id="cariAmbilGuruInput" placeholder="Ketik nama guru..." oninput="renderTabelAmbilGuru()" class="p-1.5 border-2 border-purple-400 rounded-lg bg-white font-bold w-48 placeholder-gray-400 focus:outline-none"> </div>
                     <button onclick="resetFilterAmbilGuru()" class="bg-gray-500 text-white px-2.5 py-1.5 rounded-lg font-bold">Reset</button>
                 </div>
-                <button onclick="eksporKeExcel('guru')" class="bg-purple-700 text-white text-xs px-3 py-1.5 rounded-lg font-bold">📥 Ekspor Paket Guru ke Excel (.xlsx)</button>
+                <button onclick="eksporKeExcel('guru')" class="bg-purple-700 text-white text-xs px-3 py-1.5 rounded-lg font-bold">  📥  Ekspor Paket Guru ke Excel (.xlsx)</button>
             </div>
             <div class="overflow-auto border rounded-xl flex-grow">
                 <table class="w-full text-left text-[11px] border min-w-[1600px] table-fixed">
@@ -288,30 +317,30 @@
             </div>
         </div>
 
-        <!-- TAB: ANALISIS GRAFIK -->
-        <div id="kontenTabAnalisis" class="hidden space-y-4 flex-grow flex flex-col overflow-hidden min-h-0">
+        <!-- TAB 3: ANALISIS GRAFIK -->
+        <div id="kontenTabAnalisis" class="hidden space-y-4 flex-grow flex flex-col overflow-hidden">
             <div class="bg-slate-50 p-3 rounded-xl border flex flex-wrap justify-between items-center gap-2 text-xs">
-                <h3 class="font-bold text-gray-700">📊 Grafik Analisis Paket Real-Time (Siswa vs Guru)</h3>
-                <button onclick="eksporGrafikKeGambar()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg">📸 Ekspor Grafik ke Gambar (.png)</button>
+                <h3 class="font-bold text-gray-700"> 📊  Grafik Analisis Paket Real-Time (Siswa vs Guru)</h3>
+                <button onclick="eksporGrafikKeGambar()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-lg"> 📸 Ekspor Grafik ke Gambar (.png)</button>
             </div>
             <div class="flex-grow p-4 bg-slate-50 border rounded-xl flex items-center justify-center relative">
                 <canvas id="grafikLogistikUtama" class="max-w-full max-h-[320px]"></canvas>
             </div>
         </div>
 
-        <!-- TAB: LOG AUDIT SYSTEM -->
-        <div id="kontenTabAudit" class="hidden space-y-3 flex-grow flex flex-col overflow-hidden min-h-0">
+        <!-- TAB 4: LOG AUDIT SYSTEM -->
+        <div id="kontenTabAudit" class="hidden space-y-3 flex-grow flex flex-col overflow-hidden">
             <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border text-xs">
-                <span class="font-bold text-slate-700">📜 LOG RIWAYAT AKTIVITAS AUDIT SISTEM (REAL-TIME)</span>
+                <span class="font-bold text-slate-700">  📜  LOG RIWAYAT AKTIVITAS AUDIT SISTEM (REAL-TIME)</span>
                 <button onclick="bersihkanLogAuditLocal()" class="bg-red-100 border border-red-300 text-red-700 font-bold px-2.5 py-1 rounded-md hover:bg-red-200">Clear Logs</button>
             </div>
             <div class="overflow-y-auto border rounded-xl flex-grow p-2 bg-slate-900 font-mono text-xs text-green-400 space-y-1" id="boxLogAuditSystem"></div>
         </div>
 
-        <!-- TAB: UNKNOWN PACKAGE (Petugas Full & Super Admin) -->
-        <div id="kontenTabAnonim" class="hidden space-y-3 flex-grow flex flex-col overflow-hidden min-h-0">
+        <!-- TAB 6: UNKNOWN PACKAGE (Petugas Full & Super Admin) -->
+        <div id="kontenTabAnonim" class="hidden space-y-3 flex-grow flex flex-col overflow-hidden">
             <div class="bg-slate-100 p-4 rounded-2xl border border-slate-300 overflow-y-auto max-h-[42%]">
-                <h3 class="font-black text-xs text-slate-800 mb-2">🕵️ Catat Unknown Package <span class="font-medium text-slate-500">(semua kolom boleh dikosongkan)</span></h3>
+                <h3 class="font-black text-xs text-slate-800 mb-2">  🕵️  Catat Paket Tanpa Identitas <span class="font-medium text-slate-500">(semua kolom boleh dikosongkan)</span></h3>
                 <form id="formAnonim" onsubmit="simpanPaketAnonim(event)" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
                     <input type="text" id="anonNama" placeholder="Nama (opsional)" autocomplete="off" class="p-2 border rounded-md font-semibold focus:outline-none focus:border-indigo-500">
                     <input type="tel" id="anonTelp" placeholder="No. Telp (opsional)" autocomplete="off" class="p-2 border rounded-md font-semibold focus:outline-none focus:border-indigo-500">
@@ -320,7 +349,7 @@
                     <input type="text" id="anonCiri" placeholder="Ciri-ciri (opsional)" autocomplete="off" class="col-span-2 p-2 border rounded-md font-semibold focus:outline-none focus:border-indigo-500">
                     <textarea id="anonKet" rows="1" placeholder="Keterangan tambahan (opsional)" class="col-span-2 p-2 border rounded-md font-semibold focus:outline-none focus:border-indigo-500"></textarea>
                     <div class="col-span-2 md:col-span-4 flex flex-wrap items-center gap-2">
-                        <button type="button" id="btnAmbilFotoAnonim" onclick="bukaKamera()" class="bg-slate-800 hover:bg-slate-900 disabled:opacity-50 text-white font-bold px-3 py-2 rounded-md whitespace-nowrap">📷 Ambil Foto (0/4)</button>
+                        <button type="button" id="btnAmbilFotoAnonim" onclick="bukaKamera()" class="bg-slate-800 hover:bg-slate-900 disabled:opacity-50 text-white font-bold px-3 py-2 rounded-md whitespace-nowrap">  📷  Ambil Foto (0/4)</button>
                         <div id="thumbFotoAnonim" class="flex flex-wrap items-center gap-2"></div>
                         <span id="infoFotoAnonim" class="text-slate-500 text-[11px]">Belum ada foto (maksimal 4 foto)</span>
                     </div>
@@ -329,7 +358,7 @@
                 </form>
             </div>
             <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 p-2.5 rounded-xl border text-xs">
-                <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">📌 Status:</label>
+                <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  📌  Status:</label>
                     <select id="filterStatusAnonim" onchange="renderTabelAnonim()" class="p-1.5 border rounded-lg bg-white font-bold text-slate-700 focus:outline-none">
                         <option value="Semua">Semua Status</option>
                         <option value="Belum Diambil">Belum Diambil</option>
@@ -337,14 +366,14 @@
                         <option value="Ditautkan">Ditautkan</option>
                     </select>
                 </div>
-                <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">🔍 Cari:</label> <input type="text" id="cariAnonim" placeholder="Nama / telp / pengirim / ciri / rak..." oninput="renderTabelAnonim()" class="p-1.5 border-2 border-slate-400 rounded-lg bg-white font-bold w-52 placeholder-gray-400 focus:outline-none"> </div>
-                <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">📅 Dari:</label> <input type="date" id="anonTglDari" onchange="renderTabelAnonim()" class="p-1.5 border rounded-lg bg-white font-medium"> </div>
+                <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  🔍  Cari:</label> <input type="text" id="cariAnonim" placeholder="Nama / telp / pengirim / ciri / rak..." oninput="renderTabelAnonim()" class="p-1.5 border-2 border-slate-400 rounded-lg bg-white font-bold w-52 placeholder-gray-400 focus:outline-none"> </div>
+                <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  📅  Dari:</label> <input type="date" id="anonTglDari" onchange="renderTabelAnonim()" class="p-1.5 border rounded-lg bg-white font-medium"> </div>
                 <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">Sampai:</label> <input type="date" id="anonTglSampai" onchange="renderTabelAnonim()" class="p-1.5 border rounded-lg bg-white font-medium"> </div>
                 <button onclick="resetFilterAnonim()" class="bg-gray-500 text-white px-2.5 py-1.5 rounded-lg font-bold">Reset</button>
                 <button onclick="muatDataAnonim()" class="bg-gray-500 text-white px-2.5 py-1.5 rounded-lg font-bold">Muat Ulang</button>
                 <div class="flex items-center gap-1.5 ml-auto">
-                    <button id="btnPdfKartu" onclick="eksporPdfAnonim('kartu')" class="bg-indigo-700 hover:bg-indigo-800 disabled:opacity-50 text-white px-3 py-1.5 rounded-lg font-bold">📄 PDF Kartu</button>
-                    <button id="btnPdfTabel" onclick="eksporPdfAnonim('tabel')" class="bg-indigo-700 hover:bg-indigo-800 disabled:opacity-50 text-white px-3 py-1.5 rounded-lg font-bold">📄 PDF Tabel</button>
+                    <button id="btnPdfKartu" onclick="bukaDialogPdf('kartu')" class="bg-indigo-700 hover:bg-indigo-800 disabled:opacity-50 text-white px-3 py-1.5 rounded-lg font-bold">  📄  PDF Kartu</button>
+                    <button id="btnPdfTabel" onclick="bukaDialogPdf('tabel')" class="bg-indigo-700 hover:bg-indigo-800 disabled:opacity-50 text-white px-3 py-1.5 rounded-lg font-bold">  📄  PDF Tabel</button>
                 </div>
                 <span id="statusPdfAnonim" class="w-full text-[11px] text-indigo-700 font-bold"></span>
             </div>
@@ -370,10 +399,10 @@
             </div>
         </div>
 
-        <!-- TAB: PENGATURAN KOP SURAT (Super Admin) -->
-        <div id="kontenTabKop" class="hidden flex-grow flex flex-col overflow-y-auto gap-3 min-h-0">
+        <!-- TAB 7: PENGATURAN KOP SURAT (Super Admin) -->
+        <div id="kontenTabKop" class="hidden flex-grow flex flex-col overflow-y-auto gap-3">
             <div class="bg-slate-50 p-4 rounded-2xl border text-xs">
-                <h3 class="font-black text-slate-800 mb-1">🖨️ Pengaturan Kop Surat PDF</h3>
+                <h3 class="font-black text-slate-800 mb-1">  🖨️  Pengaturan Kop Surat PDF</h3>
                 <p class="text-[11px] text-gray-500 mb-3">Kop ini dipakai di semua PDF Unknown Package, dan nama pesantrennya juga tampil di struk. Tersimpan di database, jadi sama di semua perangkat. Perubahan baru berlaku setelah menekan Simpan.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="space-y-3">
@@ -448,17 +477,17 @@
                 <div class="overflow-x-auto"><div id="kpPreview" class="bg-white border p-3" style="width:186mm"></div></div>
                 <div class="flex flex-wrap items-center gap-2 mt-3">
                     <button type="button" onclick="simpanPengaturanKop()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black px-4 py-2 rounded-lg">SIMPAN KOP</button>
-                    <button type="button" onclick="eksporPdfContohKop()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-lg">📄 PDF Contoh</button>
+                    <button type="button" onclick="eksporPdfContohKop()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2 rounded-lg">  📄  PDF Contoh</button>
                     <button type="button" onclick="resetKopDefault()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold px-3 py-2 rounded-lg">Kembalikan Bawaan</button>
                     <span id="kpStatus" class="text-[11px] text-indigo-700 font-bold"></span>
                 </div>
             </div>
         </div>
 
-        <!-- TAB: KELOLA AKUN & PASSWORD -->
-        <div id="kontenTabUsers" class="hidden space-y-4 flex-grow flex flex-col overflow-hidden min-h-0">
+        <!-- TAB 5: KELOLA AKUN -->
+        <div id="kontenTabUsers" class="hidden space-y-4 flex-grow flex flex-col overflow-hidden">
             <div class="bg-purple-50 p-4 rounded-2xl border border-purple-200">
-                <h3 class="font-black text-xs text-purple-900 mb-2">➕ Tambah Akun Petugas</h3>
+                <h3 class="font-black text-xs text-purple-900 mb-2">  ➕  Tambah / Update Akun Petugas</h3>
                 <form id="formUser" onsubmit="tambahUserPetugas(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
                     <input type="text" id="newUsername" placeholder="Username Petugas" required class="p-2 border rounded-md">
                     <input type="text" id="newPassword" placeholder="Password Baru" required class="p-2 border rounded-md">
@@ -469,7 +498,6 @@
                     </select>
                     <button type="submit" class="bg-purple-700 text-white font-bold p-2 rounded-md shadow">Simpan Akun</button>
                 </form>
-                <p class="text-[10px] text-purple-700 mt-2">Untuk mengubah password akun yang sudah ada (termasuk akun Super Admin), klik tombol "Ganti Password" di tabel bawah.</p>
             </div>
             <div class="overflow-auto border rounded-xl flex-grow">
                 <table class="w-full text-left text-xs">
@@ -478,22 +506,53 @@
                 </table>
             </div>
         </div>
-        </div><!-- /area konten -->
-    </div><!-- /mainDashboard -->
+    </div>
 
-    <!-- MODAL PENGATURAN EKSPOR PDF UNKNOWN PACKAGE -->
-    <div id="modalEksporAnonim" class="fixed inset-0 bg-black/80 z-[85] flex justify-center items-center hidden no-print p-4">
-        <div class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto p-5 rounded-2xl text-gray-800 shadow-2xl text-xs">
-            <h3 class="font-black text-sm text-slate-900 border-b pb-2 mb-3">📄 Pengaturan Ekspor PDF</h3>
-            <label class="font-bold text-gray-600">Judul laporan (tampil di bawah kop)</label>
-            <input type="text" id="exJudul" class="w-full p-2 border rounded-md font-semibold mb-3">
-            <p class="font-bold text-gray-600 mb-1">Data yang ditampilkan <span class="font-normal text-gray-400">(yang tidak dicentang tampil "....." buram)</span></p>
-            <div id="exDaftar" class="grid grid-cols-2 gap-1.5 mb-2"></div>
-            <p class="text-[10px] text-gray-400 mb-3">Petugas Input dan Waktu/Ket. Keluar hanya tampil pada PDF Kartu.</p>
-            <div class="flex gap-2">
-                <button type="button" onclick="tutupEksporAnonim()" class="w-1/3 bg-gray-200 font-bold py-2 rounded-xl">Batal</button>
-                <button type="button" onclick="jalankanEksporAnonim()" class="w-2/3 bg-indigo-600 hover:bg-indigo-700 text-white font-black py-2 rounded-xl">BUAT PDF</button>
+    <!-- MODAL PILIH BAHASA PDF (UNKNOWN PACKAGE) -->
+    <div id="modalPdfAnonim" class="fixed inset-0 bg-black/70 z-[85] flex justify-center items-center hidden no-print p-4">
+        <div class="bg-white rounded-2xl p-5 w-full max-w-sm border shadow-2xl text-gray-800">
+            <h3 id="pdfJudulDialog" class="font-black text-sm text-slate-900 mb-1">Ekspor PDF</h3>
+            <p id="pdfRingkas" class="text-[11px] text-gray-500 mb-3"></p>
+            <input type="hidden" id="pdfMode">
+            <p class="font-bold text-xs text-gray-600 mb-1">Bahasa tulisan di PDF / PDF language</p>
+            <div class="grid grid-cols-2 gap-2 mb-4 text-xs font-semibold">
+                <label class="border rounded-lg p-2 flex items-center gap-2 cursor-pointer"><input type="radio" name="pdfBahasa" value="id" checked> Bahasa Indonesia</label>
+                <label class="border rounded-lg p-2 flex items-center gap-2 cursor-pointer"><input type="radio" name="pdfBahasa" value="en"> English</label>
             </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="tutupDialogPdf()" class="w-1/3 bg-gray-200 font-bold py-2 rounded-xl text-xs">Batal</button>
+                <button type="button" onclick="jalankanEksporPdf()" class="w-2/3 bg-indigo-700 hover:bg-indigo-800 text-white font-black py-2 rounded-xl text-xs tracking-wider">EKSPOR PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL GANTI PASSWORD -->
+    <div id="modalGantiPassword" class="fixed inset-0 bg-black/70 z-[95] flex justify-center items-center hidden no-print p-4">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm border shadow-2xl text-gray-800">
+            <h3 id="gpJudul" class="font-black text-sm text-slate-900 uppercase tracking-wide">Ganti Password</h3>
+            <p id="gpSub" class="text-[11px] text-gray-500 mb-3"></p>
+            <form onsubmit="simpanGantiPassword(event)" class="space-y-2 text-xs">
+                <input type="hidden" id="gpKolom">
+                <input type="hidden" id="gpNilai">
+                <input type="hidden" id="gpAdmin">
+                <div id="gpBoxLama">
+                    <label class="block font-bold text-gray-600 mb-1">Password lama</label>
+                    <input type="password" id="gpLama" autocomplete="current-password" class="w-full p-2.5 border rounded-xl font-semibold focus:outline-none focus:border-indigo-600">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-600 mb-1">Password baru (minimal 4 karakter)</label>
+                    <input type="password" id="gpBaru" autocomplete="new-password" class="w-full p-2.5 border rounded-xl font-semibold focus:outline-none focus:border-indigo-600">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-600 mb-1">Ulangi password baru</label>
+                    <input type="password" id="gpUlang" autocomplete="new-password" class="w-full p-2.5 border rounded-xl font-semibold focus:outline-none focus:border-indigo-600">
+                </div>
+                <label class="flex items-center gap-1.5 font-semibold text-gray-600"><input type="checkbox" id="gpTampil" onchange="gpTampilkan(this.checked)"> Tampilkan password</label>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="tutupGantiPassword()" class="w-1/3 bg-gray-200 font-bold py-2.5 rounded-xl">Batal</button>
+                    <button type="submit" id="gpSimpan" class="w-2/3 bg-indigo-600 hover:bg-indigo-700 text-white font-black py-2.5 rounded-xl tracking-wide shadow-md">SIMPAN</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -501,14 +560,14 @@
     <div id="modalKamera" class="fixed inset-0 bg-black/90 z-[90] flex justify-center items-center hidden no-print p-4">
         <div class="bg-slate-900 border border-slate-700 w-full max-w-md p-4 rounded-2xl flex flex-col text-white shadow-2xl">
             <div class="flex justify-between items-center mb-3">
-                <h3 class="font-black text-xs text-amber-400">📷 AMBIL FOTO PAKET</h3>
+                <h3 class="font-black text-xs text-amber-400">  📷  AMBIL FOTO PAKET</h3>
                 <button onclick="tutupKamera()" class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">X</button>
             </div>
             <video id="videoKamera" autoplay playsinline muted class="w-full rounded-xl bg-black max-h-[60vh]"></video>
             <canvas id="canvasKamera" class="hidden"></canvas>
             <div class="flex gap-2 mt-3">
                 <button onclick="tutupKamera()" class="w-1/3 bg-slate-700 font-bold py-2 rounded-xl text-xs">Batal</button>
-                <button onclick="ambilFotoDariKamera()" class="w-2/3 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black py-2 rounded-xl text-xs tracking-wider">📸 AMBIL FOTO</button>
+                <button onclick="ambilFotoDariKamera()" class="w-2/3 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black py-2 rounded-xl text-xs tracking-wider">  📸  AMBIL FOTO</button>
             </div>
         </div>
     </div>
@@ -517,7 +576,7 @@
     <div id="modalDetailAnonim" class="fixed inset-0 bg-black/80 z-[80] flex justify-center items-center hidden no-print p-4">
         <div class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto p-5 rounded-2xl text-gray-800 shadow-2xl">
             <div class="flex justify-between items-center border-b pb-2 mb-3">
-                <h3 class="font-black text-sm text-slate-900">🕵️ Detail Unknown Package</h3>
+                <h3 class="font-black text-sm text-slate-900">  🕵️  Detail Unknown Package</h3>
                 <button onclick="tutupDetailAnonim()" class="text-xs bg-gray-200 px-2 py-1 rounded font-bold">Tutup</button>
             </div>
             <div id="isiDetailAnonim" class="text-xs space-y-2"></div>
@@ -527,7 +586,7 @@
     <!-- MODAL EDIT UNKNOWN PACKAGE -->
     <div id="modalEditAnonim" class="fixed inset-0 bg-black/80 z-[80] flex justify-center items-center hidden no-print p-4">
         <div class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto p-5 rounded-2xl text-gray-800 shadow-2xl">
-            <h3 class="font-black text-sm text-slate-900 border-b pb-2 mb-3">✏️ Edit Data Unknown Package</h3>
+            <h3 class="font-black text-sm text-slate-900 border-b pb-2 mb-3">  ✏️  Edit Data Unknown Package</h3>
             <form onsubmit="simpanEditAnonim(event)" class="space-y-2 text-xs">
                 <input type="hidden" id="edId">
                 <div><label class="font-bold text-gray-600">Nama</label><input type="text" id="edNama" class="w-full p-2 border rounded-md font-semibold"></div>
@@ -548,8 +607,8 @@
     <!-- MODAL TAUTKAN KE PEMILIK -->
     <div id="modalTautkanAnonim" class="fixed inset-0 bg-black/80 z-[80] flex justify-center items-center hidden no-print p-4">
         <div class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto p-5 rounded-2xl text-gray-800 shadow-2xl">
-            <h3 class="font-black text-sm text-slate-900 border-b pb-2 mb-3">🔗 Tautkan ke Pemilik</h3>
-            <p class="text-[11px] text-gray-500 mb-2">Paket ini akan dibuat sebagai paket santri/guru biasa. Data unknown dan fotonya tetap disimpan dengan status "Ditautkan".</p>
+            <h3 class="font-black text-sm text-slate-900 border-b pb-2 mb-3">  🔗  Tautkan ke Pemilik</h3>
+            <p class="text-[11px] text-gray-500 mb-2">Paket ini akan dibuat sebagai paket santri/guru biasa. Data Unknown Package dan fotonya tetap disimpan dengan status "Ditautkan".</p>
             <input type="hidden" id="tkId">
             <div class="space-y-2 text-xs">
                 <select id="tkTipe" onchange="cariPemilikTautkan()" class="w-full p-2 border rounded-md font-bold bg-white">
@@ -580,7 +639,7 @@
     <div id="modalCtrlFSantri" class="fixed inset-0 bg-black/70 z-50 flex justify-center items-center hidden no-print p-4">
         <div class="bg-slate-900 border border-slate-700 w-full max-w-md p-5 rounded-2xl flex flex-col text-white shadow-2xl">
             <div class="flex justify-between items-center border-b border-slate-700 pb-2.5 mb-4">
-                <h3 class="font-black text-xs text-blue-400">🔍 CARI DATA SANTRI (TANPA STAMBUK)</h3>
+                <h3 class="font-black text-xs text-blue-400"> 🔍  CARI DATA SANTRI (TANPA STAMBUK)</h3>
                 <button onclick="tutupCtrlFSantri()" class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded">X</button>
             </div>
             <input type="text" id="inputFilterCtrlF" placeholder="Ketik nama lengkap santri..." oninput="filterListCtrlFSantri(this.value)" class="w-full p-2 bg-slate-800 border border-slate-700 rounded-lg text-xs text-white focus:outline-none mb-3 font-medium">
@@ -591,7 +650,7 @@
     <!-- MODAL AMBIL PAKET GURU -->
     <div id="modalAmbilPaketGuru" class="fixed inset-0 bg-black/70 z-50 flex justify-center items-center hidden no-print p-4">
         <div class="bg-white rounded-2xl p-6 w-full max-w-sm border shadow-2xl text-center text-gray-800 animate-fade-in">
-            <div class="text-3xl mb-2">🎉</div>
+            <div class="text-3xl mb-2"> 🎉 </div>
             <h3 class="font-black text-sm text-slate-900 uppercase tracking-wide mb-1">Berhasil Proses Paket</h3>
             <p class="text-xs text-gray-500 mb-4">Silakan tentukan jenis metode pengambilan paket guru:</p>
             <input type="hidden" id="idTargetAmbilGuru">
@@ -615,7 +674,7 @@
     <div id="modalHistoryPublik" class="fixed inset-0 bg-black/80 z-50 flex justify-center items-center hidden no-print p-4">
         <div class="bg-slate-900 border border-slate-700 w-full max-w-2xl p-6 rounded-2xl max-h-[80vh] flex flex-col text-white">
             <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
-                <h3 class="font-black text-sm tracking-wide text-amber-400">📜 RIWAYAT PAKET YANG SUDAH DIAMBIL</h3>
+                <h3 class="font-black text-sm tracking-wide text-amber-400">  📜  RIWAYAT PAKET YANG SUDAH DIAMBIL</h3>
                 <button onclick="tutupModalHistoryPublik()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg">Tutup</button>
             </div>
             <div id="boxHistorySudahAmbil" class="space-y-2 overflow-y-auto flex-grow pr-1 text-xs"></div>
@@ -637,7 +696,7 @@
                 </div>
                 <div class="flex gap-2 pt-2">
                     <button type="button" onclick="tutupModalLoginAdmin()" class="w-1/3 bg-gray-200 font-bold py-2.5 rounded-xl transition">Batal</button>
-                    <button type="submit" class="w-2/3 bg-indigo-600 hover:bg-indigo-700 text-white font-black py-2.5 rounded-xl transition tracking-wide shadow-md">MASUK ➔</button>
+                    <button type="submit" class="w-2/3 bg-indigo-600 hover:bg-indigo-700 text-white font-black py-2.5 rounded-xl transition tracking-wide shadow-md">MASUK  ➔</button>
                 </div>
             </form>
         </div>
@@ -657,7 +716,7 @@
     <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
     <script>
         const SUPABASE_URL = "https://eimdfqhkjfocelsqkxql.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_XC4q-eA0TQWrgknkkDJ3UQ_WM3TGD-a";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpbWRmcWhramZvY2Vsc3FreHFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxNzUwODksImV4cCI6MjA5ODc1MTA4OX0.EME9M9cSy9FvfHvcx2gMPkp1H5Dj4YaKufPRsAyon8Tf";
         const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // ===== PENGATURAN (silakan ubah) =====
@@ -669,7 +728,7 @@
         let listSeluruhMahasiswa = [];
         let databasePaket = [];
         let dataPaketTerfilter = [];
-        let listSeluruhGuruData = [];
+        let listSeluruhGuruData = []; 
         let userLoginAktif = null;
         let logAuditSystem = [];
         let elemenFokusTerakhir = null;
@@ -796,7 +855,7 @@
         function bukaModalLoginAdmin() { document.getElementById('modalLoginAdmin').classList.remove('hidden'); document.getElementById('loginUsername').value = ''; document.getElementById('loginPassword').value = ''; setTimeout(() => { document.getElementById('loginUsername').focus(); }, 120); }
         function tutupModalLoginAdmin() { document.getElementById('modalLoginAdmin').classList.add('hidden'); }
 
-        async function prahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8() {
+        async function pr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8() {
             try {
                 let seluruhSantri = [];
                 let barisMulai = 0;
@@ -813,7 +872,7 @@
                     }
                 }
                 listSeluruhMahasiswa = seluruhSantri;
-
+                
                 const res2 = await _supabase.from('guru').select('*');
                 if(!res2.error) {
                     listSeluruhGuruData = res2.data || [];
@@ -900,7 +959,7 @@
                 tahun: String(g.tahun || g.Tahun || "-")
             }));
             dropdown.innerHTML = hasilSugestiGuru.map((g, i) => `
-                <div onclick="pilihGuruDariIndex(${i})"
+                <div onclick="pilihGuruDariIndex(${i})" 
                      class="p-2 text-xs hover:bg-purple-100 cursor-pointer font-semibold border-b border-gray-100 text-gray-800 transition">
                      💡 ${esc(g.nama)} — <span class="text-purple-600 font-bold">${esc(g.kamar)}</span> (${esc(g.tahun)})
                 </div>
@@ -914,11 +973,11 @@
             document.getElementById('namaGuruInput').value = g.nama;
             document.getElementById('kamarGuru').value = g.kamar;
             document.getElementById('tahunGuru').value = g.tahun;
-
+            
             const dropdown = document.getElementById('dropdownSugestiGuru');
             dropdown.innerHTML = '';
             dropdown.classList.add('hidden');
-
+            
             setTimeout(() => {
                 document.getElementById('jenis_paket_guru').focus();
             }, 50);
@@ -1013,14 +1072,16 @@
             if(!userLoginAktif) return;
             document.getElementById('namaPetugasLabel').innerText = userLoginAktif.nama || userLoginAktif.username;
             document.getElementById('roleLabel').innerText = userLoginAktif.role;
-            const adalahSuper = userLoginAktif.role === 'superadmin';
-            // Menu Admin (Kop + Akun & Password): hanya superadmin
-            document.getElementById('navTabUsers').classList.toggle('hidden', !adalahSuper);
-            document.getElementById('navTabKop').classList.toggle('hidden', !adalahSuper);
-            document.getElementById('groupAdmin').classList.toggle('hidden', !adalahSuper);
-            // Menu Unknown Package: hanya petugas_full & superadmin
-            document.getElementById('navTabAnonim').classList.toggle('hidden', !bolehAksesAnonim());
-            document.getElementById('groupAnonim').classList.toggle('hidden', !bolehAksesAnonim());
+            const btnUsersTab = document.getElementById('navTabUsers');
+            if(userLoginAktif.role === 'superadmin') btnUsersTab.classList.remove('hidden'); else btnUsersTab.classList.add('hidden');
+            // Tab Pengaturan Kop: hanya superadmin
+            const btnKopTab = document.getElementById('navTabKop');
+            if(userLoginAktif.role === 'superadmin') btnKopTab.classList.remove('hidden'); else btnKopTab.classList.add('hidden');
+            // Menu Pengaturan (Kelola Akun + Kop Surat): hanya superadmin
+            document.getElementById('menuPengaturan').classList.toggle('hidden', userLoginAktif.role !== 'superadmin');
+            // Tab Unknown Package: hanya petugas_full & superadmin
+            const btnAnonimTab = document.getElementById('navTabAnonim');
+            if(bolehAksesAnonim()) btnAnonimTab.classList.remove('hidden'); else btnAnonimTab.classList.add('hidden');
             tutupModalLoginAdmin();
             document.getElementById('portalPage').classList.add('hidden');
             document.getElementById('landingPage').classList.add('hidden');
@@ -1028,11 +1089,11 @@
             catatAuditLog(`Berhasil login ke dalam sistem.`);
             resetTimerTidakAktif();
             switchTab('navTabInput');
-            prahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8();
+            pr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8();
             muatDataKomplit();
             muatPengaturanKop();
             if(bolehAksesAnonim()) { muatDataAnonim(); }
-            if(adalahSuper) { muatDaftarPenggunaPetugas(); }
+            if(userLoginAktif.role === 'superadmin') { muatDaftarPenggunaPetugas(); }
         }
 
         // ===== Keluar otomatis kalau tidak ada aktivitas =====
@@ -1053,6 +1114,9 @@
 
         function keluarSistem() {
             clearTimeout(timerTidakAktif);
+            tutupSemuaMenu();
+            tutupGantiPassword();
+            tutupDialogPdf();
             tutupKamera();
             sessionStorage.removeItem('sesiPetugas');
             localStorage.removeItem('sesiPetugas'); // bersihkan sesi lama dari versi sebelumnya
@@ -1070,7 +1134,7 @@
             if (!p) { tampilkanPesanError("Data paket tidak ditemukan."); return; }
             let judul, baris;
             if (jenis === 'anonim') {
-                judul = 'UNKNOWN PACKAGE';
+                judul = 'PAKET TANPA IDENTITAS';
                 baris = [['No.', '#' + p.id], ['Nama', p.nama], ['Pengirim', p.pengirim], ['No. Telp', p.no_telp], ['Ciri-ciri', p.ciri_ciri], ['Ket.', p.keterangan_tambahan], ['Rak', p.tempat], ['Foto', p.jumlah_foto ? p.jumlah_foto + ' foto' : (p.ada_foto ? 'ada' : '-')], ['Masuk', p.waktu_masuk], ['Petugas', p.petugas_input]];
             } else if (p.keterangan === 'guru') {
                 judul = 'PAKET GURU';
@@ -1148,8 +1212,8 @@
                         <td class="p-2 text-gray-500">${esc(p.waktu_keluar || '-')}</td>
                         <td class="p-2 text-gray-400">${esc(p.petugas_keluar || '-')}</td>
                         <td class="p-2 text-center flex items-center justify-center gap-1.5">
-                            ${p.status === 'Belum Diambil' ?
-                            `<button onclick="prosesAmbilPaketLangsung('${esc(p.id)}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-0.5 rounded text-[10px]">Set Diambil</button>` :
+                            ${p.status === 'Belum Diambil' ? 
+                            `<button onclick="prosesAmbilPaketLangsung('${esc(p.id)}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-0.5 rounded text-[10px]">Set Diambil</button>` : 
                             `<button onclick="batalAmbilPaket('${esc(p.id)}')" class="bg-red-600 hover:bg-red-700 text-white font-bold px-2 py-0.5 rounded text-[10px]">Batal Ambil</button>` }
                             <button onclick="editPosisiRakPaket('${esc(p.id)}')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-2 py-0.5 rounded text-[10px]">Edit Rak</button>
                             <button onclick="cetakStruk('paket','${esc(p.id)}')" class="bg-slate-600 hover:bg-slate-700 text-white font-bold px-2 py-0.5 rounded text-[10px]">Struk</button>
@@ -1164,13 +1228,13 @@
         function renderTabelAmbilGuru() {
             const tbody = document.getElementById('tabelBodyAmbilGuru');
             if(!tbody) return;
-
+            
             const tglVal = document.getElementById('filterTanggalGuru').value;
             const statusVal = document.getElementById('filterStatusGuru').value;
             const keyword = document.getElementById('cariAmbilGuruInput').value.toLowerCase().trim();
-
+            
             let dataGuru = databasePaket.filter(p => p.keterangan === 'guru');
-
+            
             dataGuru = dataGuru.filter(g => {
                 let matchTgl = true, matchStatus = true, matchCari = true;
                 if (tglVal) matchTgl = g.waktu_masuk && g.waktu_masuk.includes(tglVal.split('-').reverse().join('/'));
@@ -1192,8 +1256,8 @@
                     <td class="p-2 text-gray-500">${esc(g.waktu_keluar || '-')}</td>
                     <td class="p-2 text-gray-400 truncate max-w-[120px]" title="${esc(g.petugas_keluar || '-')}">${esc(g.petugas_keluar || '-')}</td>
                     <td class="p-2 text-center flex items-center justify-center gap-1">
-                        ${g.status === 'Belum Diambil' ?
-                        `<button onclick="bukaModalProsesAmbilGuru('${esc(g.id)}')" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-2 py-0.5 rounded text-[10px]">Opsi Ambil</button>` :
+                        ${g.status === 'Belum Diambil' ? 
+                        `<button onclick="bukaModalProsesAmbilGuru('${esc(g.id)}')" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-2 py-0.5 rounded text-[10px]">Opsi Ambil</button>` : 
                         `<button onclick="batalAmbilPaket('${esc(g.id)}')" class="bg-red-600 hover:bg-red-700 text-white font-bold px-2 py-0.5 rounded text-[10px]">Batalkan</button>`}
                         <button onclick="editPosisiRakPaket('${esc(g.id)}')" class="bg-amber-500 text-slate-950 font-black px-2 py-0.5 rounded text-[10px]">Edit Rak</button>
                         <button onclick="cetakStruk('paket','${esc(g.id)}')" class="bg-slate-600 hover:bg-slate-700 text-white font-bold px-2 py-0.5 rounded text-[10px]">Struk</button>
@@ -1201,7 +1265,7 @@
                     </td>
                 </tr>
             `).join('');
-
+            
             const logGuruTerkini = document.getElementById('tabelBodyLogGuruTerkini');
             if(logGuruTerkini) {
                 let dataGuruTerkini = databasePaket.filter(p => p.keterangan === 'guru');
@@ -1393,7 +1457,7 @@
         function eksporKeExcel(tipe) {
             let dataTarget = [];
             let namaBerkas = "";
-
+            
             if(tipe === 'siswa') {
                 dataTarget = dataPaketTerfilter.length > 0 ? dataPaketTerfilter : databasePaket.filter(p => p.keterangan !== 'guru');
                 namaBerkas = "Laporan_Arsip_Paket_Santri.xlsx";
@@ -1401,7 +1465,7 @@
                 const tglVal = document.getElementById('filterTanggalGuru').value;
                 const statusVal = document.getElementById('filterStatusGuru').value;
                 const keyword = document.getElementById('cariAmbilGuruInput').value.toLowerCase().trim();
-
+                
                 dataTarget = databasePaket.filter(p => p.keterangan === 'guru');
                 dataTarget = dataTarget.filter(g => {
                     let matchTgl = true, matchStatus = true, matchCari = true;
@@ -1415,18 +1479,18 @@
 
             if (dataTarget.length === 0) { tampilkanPesanError("Tidak ada data paket untuk diekspor!"); return; }
             try {
-                const dataSiapEkspor = dataTarget.map((p, index) => ({
-                    "No": index + 1,
-                    "No Stambuk": p.stambuk || "-",
-                    "Nama Pemilik": p.nama || "",
-                    "Kelas / Kamar": p.kelas || "",
-                    "Rayon / Tahun": p.rayon || "-",
-                    "Daerah": p.daerah || "-",
-                    "Jenis Paket": p.jenis_paket || "",
-                    "Lokasi Rak": p.tempat || "",
-                    "Tipe Pengguna": p.keterangan || "siswa",
-                    "Status Paket": p.status || "",
-                    "Waktu Tiba/Masuk": p.waktu_masuk || "",
+                const dataSiapEkspor = dataTarget.map((p, index) => ({ 
+                    "No": index + 1, 
+                    "No Stambuk": p.stambuk || "-", 
+                    "Nama Pemilik": p.nama || "", 
+                    "Kelas / Kamar": p.kelas || "", 
+                    "Rayon / Tahun": p.rayon || "-", 
+                    "Daerah": p.daerah || "-", 
+                    "Jenis Paket": p.jenis_paket || "", 
+                    "Lokasi Rak": p.tempat || "", 
+                    "Tipe Pengguna": p.keterangan || "siswa", 
+                    "Status Paket": p.status || "", 
+                    "Waktu Tiba/Masuk": p.waktu_masuk || "", 
                     "Petugas Input": p.petugas_input || "",
                     "Waktu Keluar": p.waktu_keluar || "-",
                     "Petugas Keluar / Pengambil": p.petugas_keluar || "-"
@@ -1442,9 +1506,6 @@
         }
         function resetSemuaFilterAmbil() { document.getElementById('filterTanggalInput').value = ''; document.getElementById('filterStatusInput').value = 'Semua'; document.getElementById('cariDashboardAmbil').value = ''; jalankanFilterDashboardAmbil(); }
 
-        // =====================================================================
-        // KELOLA AKUN & PASSWORD (superadmin)
-        // =====================================================================
         async function muatDaftarPenggunaPetugas() {
             const bodyUsers = document.getElementById('tabelBodyUsers');
             if(!bodyUsers) return;
@@ -1457,7 +1518,7 @@
                         <td class="p-2 font-bold">${esc(u.username)}</td>
                         <td class="p-2 font-medium uppercase text-indigo-600">${esc(u.role)}</td>
                         <td class="p-2 text-center">
-                            <button onclick="gantiPasswordAkun('${esc(u.id)}')" class="bg-amber-100 border border-amber-300 text-amber-800 px-2 py-0.5 rounded text-[11px] font-bold mr-1">Ganti Password</button>
+                            <button onclick="bukaGantiPassword('${esc(u.id)}')" class="bg-indigo-100 border border-indigo-300 text-indigo-800 px-2 py-0.5 rounded text-[11px] font-bold mr-1">Ubah Password</button>
                             <button onclick="hapusAkunPetugas('${esc(u.id)}')" class="bg-red-100 border border-red-300 text-red-700 px-2 py-0.5 rounded text-[11px] font-bold">Hapus</button>
                         </td>
                     </tr>
@@ -1473,28 +1534,11 @@
             try {
                 const { error } = await _supabase.from('users').insert([{ username: usernameInp, password: passwordInp, role: roleInp, nama: usernameInp }]);
                 if (error) throw error;
-                catatAuditLog(`Membuat akun petugas baru: ${usernameInp}`);
+                catatAuditLog(`Membuat/memperbarui hak akses akun petugas baru: ${usernameInp}`);
                 document.getElementById('formUser').reset();
                 await muatDaftarPenggunaPetugas();
                 alert("Sukses menyimpan akun petugas!");
             } catch(e) { alert("Gagal mendaftarkan akun baru."); }
-        }
-
-        async function gantiPasswordAkun(id) {
-            if (!userLoginAktif || userLoginAktif.role !== 'superadmin') { alert("Hanya Super Admin yang boleh mengganti password."); return; }
-            const u = daftarUsers.find(x => String(x.id) === String(id));
-            if (!u) return;
-            const baru = (prompt(`Masukkan password baru untuk akun [ ${u.username} ]:`) || '').trim();
-            if (!baru) return;
-            if (baru.length < 4) { alert("Password minimal 4 karakter."); return; }
-            if (!confirm(`Yakin ganti password akun [ ${u.username} ]?`)) return;
-            try {
-                const { error } = await _supabase.from('users').update({ password: baru }).eq('id', id);
-                if (error) throw error;
-                catatAuditLog(`Mengganti password akun: ${u.username}`);
-                alert(`Password akun ${u.username} berhasil diubah. Gunakan password baru saat login berikutnya.`);
-                await muatDaftarPenggunaPetugas();
-            } catch (e) { alert("Gagal mengganti password."); }
         }
 
         async function hapusAkunPetugas(id) {
@@ -1678,14 +1722,15 @@
             });
         }
         function deskripsiFilterAnonim() {
+            const T = tp();
             const bagian = [];
             const statusVal = document.getElementById('filterStatusAnonim').value;
             const kw = document.getElementById('cariAnonim').value.trim();
             const dari = document.getElementById('anonTglDari').value;
             const sampai = document.getElementById('anonTglSampai').value;
-            bagian.push('Status: ' + (statusVal === 'Semua' ? 'Semua' : statusVal));
-            if (kw) bagian.push(`Pencarian: "${kw}"`);
-            if (dari || sampai) bagian.push(`Periode: ${dari || '...'} s/d ${sampai || '...'}`);
+            bagian.push(T.status + ': ' + (statusVal === 'Semua' ? T.semua : statusPdf(statusVal)));
+            if (kw) bagian.push(`${T.cari}: "${kw}"`);
+            if (dari || sampai) bagian.push(`${T.periode}: ${dari || '...'} ${T.sampai} ${sampai || '...'}`);
             return bagian.join('  |  ');
         }
         function resetFilterAnonim() {
@@ -1872,7 +1917,7 @@
             if (!tkTerpilih) { tampilkanPesanError("Pilih dulu pemilik paket dari daftar."); return; }
             if (!jenis) { tampilkanPesanError("Pilih jenis paket dulu."); return; }
             if (!tempat) { tampilkanPesanError("Lokasi rak wajib diisi untuk paket santri/guru."); return; }
-            if (!confirm(`Tautkan paket unknown #${p.id} ke ${tkTerpilih.nama}?`)) return;
+            if (!confirm(`Tautkan Unknown Package #${p.id} ke ${tkTerpilih.nama}?`)) return;
             const paketBaru = {
                 stambuk: tkTerpilih.stambuk, nama: tkTerpilih.nama, kelas: tkTerpilih.kelas, rayon: tkTerpilih.rayon,
                 daerah: tkTerpilih.daerah, orangtua: tkTerpilih.orangtua, jenis_paket: jenis, tempat: tempat,
@@ -1883,14 +1928,14 @@
             try {
                 const { error: e1 } = await _supabase.from('paket').insert([paketBaru]);
                 if (e1) throw e1;
-            } catch (err) { tampilkanPesanError("Gagal membuat paket santri/guru dari paket unknown."); return; }
+            } catch (err) { tampilkanPesanError("Gagal membuat paket santri/guru dari Unknown Package."); return; }
             try {
                 const { error: e2 } = await _supabase.from('paket_anonim').update({
                     status: 'Ditautkan', waktu_keluar: dapatkanWaktuSekarang(),
                     petugas_keluar: `${namaPetugasSaatIni()} -> ${tkTerpilih.tipe === 'guru' ? 'Guru' : 'Santri'}: ${tkTerpilih.nama}`
                 }).eq('id', id);
                 if (e2) throw e2;
-            } catch (err) { tampilkanPesanError("Paket baru sudah dibuat, tapi status paket unknown gagal diperbarui. Ubah status secara manual agar tidak terhitung dua kali."); }
+            } catch (err) { tampilkanPesanError("Paket baru sudah dibuat, tapi status Unknown Package gagal diperbarui. Ubah status secara manual agar tidak terhitung dua kali."); }
             catatAuditLog(`Menautkan Unknown Package ID ${id} ke ${tkTerpilih.tipe}: ${tkTerpilih.nama}`);
             tutupTautkanAnonim();
             await muatDataKomplit();
@@ -1899,21 +1944,18 @@
         }
 
         // ----- Aksi status & hapus -----
-        // Set Diambil: keterangan WAJIB diisi dulu
         async function setDiambilAnonim(id) {
             if (!bolehAksesAnonim()) return;
-            const ket = (prompt("Keterangan pengambilan (WAJIB diisi).\nContoh: diambil oleh siapa / hubungan dengan pemilik / alasan:") || '').trim();
-            if (!ket) { tampilkanPesanError("Keterangan wajib diisi sebelum paket ditandai sudah diambil."); return; }
             try {
-                const { error } = await _supabase.from('paket_anonim').update({ status: 'Sudah Diambil', waktu_keluar: dapatkanWaktuSekarang(), petugas_keluar: `${namaPetugasSaatIni()} — ${ket}` }).eq('id', id);
+                const { error } = await _supabase.from('paket_anonim').update({ status: 'Sudah Diambil', waktu_keluar: dapatkanWaktuSekarang(), petugas_keluar: namaPetugasSaatIni() }).eq('id', id);
                 if (error) throw error;
-                catatAuditLog(`Menandai Unknown Package ID ${id} sebagai sudah diambil. Ket: ${ket}`);
+                catatAuditLog(`Menandai Unknown Package ID ${id} sebagai sudah diambil.`);
                 await muatDataAnonim();
             } catch (err) { tampilkanPesanError("Gagal memperbarui status Unknown Package."); }
         }
         async function batalDiambilAnonim(id) {
             if (!bolehAksesAnonim()) return;
-            if (!confirm("Batalkan status pengambilan paket unknown ini?")) return;
+            if (!confirm("Batalkan status pengambilan Unknown Package ini?")) return;
             try {
                 const { error } = await _supabase.from('paket_anonim').update({ status: 'Belum Diambil', waktu_keluar: '-', petugas_keluar: '-' }).eq('id', id);
                 if (error) throw error;
@@ -1964,61 +2006,68 @@
         function gambarKopPdf(doc, judul, infoFilter, gambar = true) {
             return kopPdf(doc, judul, infoFilter, gambar, kopCfg);
         }
+        // ----- Teks PDF dua bahasa (dipilih saat ekspor) -----
+        const TEKS_PDF = {
+            id: {
+                judulKartu: 'LAPORAN UNKNOWN PACKAGE (KARTU)', judulTabel: 'LAPORAN UNKNOWN PACKAGE (TABEL)',
+                paket: 'Unknown Package', dicetak: 'Dicetak', petugas: 'Petugas', halaman: 'Halaman',
+                tanpaFoto: 'Tidak ada foto', fotoTambahan: 'Foto tambahan',
+                status: 'Status', semua: 'Semua', cari: 'Pencarian', periode: 'Periode', sampai: 's/d', jumlah: 'Jumlah', unitPaket: 'paket',
+                lbl: { waktuMasuk: 'Waktu Masuk', nama: 'Nama', telp: 'No. Telp', pengirim: 'Pengirim', rak: 'Lokasi Rak', ciri: 'Ciri-ciri', ket: 'Keterangan', petugasInput: 'Petugas Input', waktuKeluar: 'Waktu Keluar', ketKeluar: 'Ket. Keluar' },
+                kolom: ['No', 'Waktu Masuk', 'Nama', 'No. Telp', 'Pengirim', 'Ciri-ciri', 'Keterangan', 'Rak', 'Status', 'Foto'],
+                st: { 'Belum Diambil': 'Belum Diambil', 'Sudah Diambil': 'Sudah Diambil', 'Ditautkan': 'Ditautkan' },
+                berkas: (mode, tgl) => `Laporan_Unknown_Package_${mode}_${tgl}.pdf`
+            },
+            en: {
+                judulKartu: 'UNKNOWN PACKAGE REPORT (CARDS)', judulTabel: 'UNKNOWN PACKAGE REPORT (TABLE)',
+                paket: 'Unknown Package', dicetak: 'Printed', petugas: 'Staff', halaman: 'Page',
+                tanpaFoto: 'No photo', fotoTambahan: 'Additional photos',
+                status: 'Status', semua: 'All', cari: 'Search', periode: 'Period', sampai: 'to', jumlah: 'Total', unitPaket: 'packages',
+                lbl: { waktuMasuk: 'Received At', nama: 'Name', telp: 'Phone No.', pengirim: 'Sender', rak: 'Shelf Location', ciri: 'Features', ket: 'Notes', petugasInput: 'Received By', waktuKeluar: 'Released At', ketKeluar: 'Release Notes' },
+                kolom: ['No', 'Received At', 'Name', 'Phone No.', 'Sender', 'Features', 'Notes', 'Shelf', 'Status', 'Photo'],
+                st: { 'Belum Diambil': 'Not Picked Up', 'Sudah Diambil': 'Picked Up', 'Ditautkan': 'Linked' },
+                berkas: (mode, tgl) => `Unknown_Package_Report_${mode === 'kartu' ? 'cards' : 'table'}_${tgl}.pdf`
+            }
+        };
+        let bahasaPdf = 'id';
+        function tp() { return TEKS_PDF[bahasaPdf] || TEKS_PDF.id; }
+        function statusPdf(s) { return tp().st[s] || s || '-'; }
 
-        // Daftar kolom yang bisa dipilih saat ekspor
-        const FIELD_EKSPOR = [
-            ['waktu_masuk', 'Waktu Masuk'], ['nama', 'Nama'], ['no_telp', 'No. Telp'], ['pengirim', 'Pengirim'],
-            ['tempat', 'Lokasi Rak'], ['ciri_ciri', 'Ciri-ciri'], ['keterangan_tambahan', 'Keterangan'],
-            ['petugas_input', 'Petugas Input (kartu)'], ['status', 'Status'], ['keluar', 'Waktu & Ket. Keluar (kartu)'], ['foto', 'Foto']
-        ];
-        let modeEksporAnonim = 'kartu';
-        let judulEksporTerakhir = 'Unknown Package Report';
-
-        // Kartu: nomor = urutan paket di tabel; data tidak dipilih tampil "....." buram
-        function gambarKartuAnonim(doc, r, fotos, x, y, w, h, nomor, pilih) {
-            const T = (k, v) => pilih[k] ? ((v && String(v).trim() && String(v).trim() !== '-') ? String(v) : '-') : '.....';
+        function gambarKartuAnonim(doc, r, fotos, x, y, w, h) {
+            const T = tp();
             doc.setDrawColor(100); doc.setLineWidth(0.4); doc.rect(x, y, w, h);
             doc.setFillColor(30, 41, 59); doc.rect(x, y, w, 8, 'F');
             doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
-            doc.text(`Unknown Package ke-${nomor}`, x + 3, y + 5.5);
-            doc.text(T('status', r.status), x + w - 3, y + 5.5, { align: 'right' });
-            const baris = [
-                ['waktu_masuk', 'Waktu Masuk', r.waktu_masuk], ['nama', 'Nama', r.nama], ['no_telp', 'No. Telp', r.no_telp],
-                ['pengirim', 'Pengirim', r.pengirim], ['tempat', 'Lokasi Rak', r.tempat], ['ciri_ciri', 'Ciri-ciri', r.ciri_ciri],
-                ['keterangan_tambahan', 'Keterangan', r.keterangan_tambahan], ['petugas_input', 'Petugas Input', r.petugas_input]
-            ];
-            if (r.status !== 'Belum Diambil') { baris.push(['keluar', 'Waktu Keluar', r.waktu_keluar], ['keluar', 'Ket. Keluar', r.petugas_keluar]); }
+            doc.text(`${T.paket} #${r.id}`, x + 3, y + 5.5);
+            doc.text(statusPdf(r.status), x + w - 3, y + 5.5, { align: 'right' });
+            doc.setTextColor(0);
+            const baris = [[T.lbl.waktuMasuk, r.waktu_masuk], [T.lbl.nama, r.nama], [T.lbl.telp, r.no_telp], [T.lbl.pengirim, r.pengirim], [T.lbl.rak, r.tempat], [T.lbl.ciri, r.ciri_ciri], [T.lbl.ket, r.keterangan_tambahan], [T.lbl.petugasInput, r.petugas_input]];
+            if (r.status !== 'Belum Diambil') { baris.push([T.lbl.waktuKeluar, r.waktu_keluar], [T.lbl.ketKeluar, r.petugas_keluar]); }
             let cy = y + 14;
-            for (const [k, label, val] of baris) {
-                doc.setTextColor(pilih[k] ? 0 : 185);
+            for (const [label, val] of baris) {
                 doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
                 doc.text(label, x + 4, cy);
                 doc.setFont('helvetica', 'normal');
-                let lines = doc.splitTextToSize(T(k, val), 74);
+                const teks = (val && String(val).trim() && String(val).trim() !== '-') ? String(val) : '-';
+                let lines = doc.splitTextToSize(teks, 74);
                 if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].replace(/.{0,3}$/, '...'); }
                 doc.text(lines, x + 32, cy);
                 cy += Math.max(lines.length * 4, 4) + 2.5;
             }
-            doc.setTextColor(0);
             // Area foto
             const fx = x + 112, fy = y + 12;
             doc.setDrawColor(190); doc.setLineWidth(0.2);
             doc.rect(fx, fy, 70, 58);
-            doc.setTextColor(185); doc.setFont('helvetica', 'italic'); doc.setFontSize(9);
-            if (!pilih.foto) {
-                doc.text('.....', fx + 35, fy + 30, { align: 'center' });
-                doc.setTextColor(0);
-                return;
-            }
             if (fotos.length > 0) {
                 gambarFit(doc, fotos[0], fx + 1, fy + 1, 68, 56);
             } else {
-                doc.text('Tidak ada foto', fx + 35, fy + 30, { align: 'center' });
+                doc.setTextColor(150); doc.setFont('helvetica', 'italic'); doc.setFontSize(9);
+                doc.text(T.tanpaFoto, fx + 35, fy + 30, { align: 'center' });
+                doc.setTextColor(0);
             }
-            doc.setTextColor(0);
             if (fotos.length > 1) {
                 doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
-                doc.text('Foto tambahan', fx, fy + 76);
+                doc.text(T.fotoTambahan, fx, fy + 76);
                 fotos.slice(1, 4).forEach((f, i) => {
                     const bx = fx + i * 24;
                     doc.setDrawColor(190); doc.rect(bx, fy + 78, 22, 22);
@@ -2027,67 +2076,72 @@
             }
         }
 
-        // Tombol PDF Kartu / PDF Tabel -> buka dialog pengaturan ekspor dulu
-        function eksporPdfAnonim(mode) {
+        // ----- Dialog pilih bahasa sebelum ekspor -----
+        function bukaDialogPdf(mode) {
             if (!bolehAksesAnonim()) { tampilkanPesanError("Akses ditolak. Ekspor ini khusus Petugas Full dan Super Admin."); return; }
-            if (dataAnonimTerfilter().length === 0) { tampilkanPesanError("Tidak ada data Unknown Package untuk diekspor dengan filter saat ini."); return; }
-            modeEksporAnonim = mode;
-            document.getElementById('exJudul').value = judulEksporTerakhir;
-            document.getElementById('exDaftar').innerHTML = FIELD_EKSPOR.map(([k, l]) =>
-                `<label class="flex items-center gap-1.5 font-semibold"><input type="checkbox" class="exCek" value="${k}" checked> ${l}</label>`).join('');
-            document.getElementById('modalEksporAnonim').classList.remove('hidden');
+            const data = dataAnonimTerfilter();
+            if (data.length === 0) { tampilkanPesanError("Tidak ada data Unknown Package untuk diekspor dengan filter saat ini."); return; }
+            document.getElementById('pdfMode').value = mode;
+            document.getElementById('pdfJudulDialog').innerText = mode === 'kartu' ? 'Ekspor PDF Kartu' : 'Ekspor PDF Tabel';
+            document.getElementById('pdfRingkas').innerText = `${data.length} paket akan diekspor (mengikuti filter yang sedang aktif).`;
+            let b = 'id';
+            try { b = localStorage.getItem('bahasaPdfAnonim') === 'en' ? 'en' : 'id'; } catch (e) {}
+            document.querySelectorAll('input[name="pdfBahasa"]').forEach(r => { r.checked = (r.value === b); });
+            document.getElementById('modalPdfAnonim').classList.remove('hidden');
         }
-        function tutupEksporAnonim() { document.getElementById('modalEksporAnonim').classList.add('hidden'); }
-        function jalankanEksporAnonim() {
-            const judul = document.getElementById('exJudul').value.trim() || 'Unknown Package Report';
-            judulEksporTerakhir = judul;
-            const pilih = {};
-            document.querySelectorAll('.exCek').forEach(c => { pilih[c.value] = c.checked; });
-            tutupEksporAnonim();
-            buatPdfAnonim(modeEksporAnonim, judul, pilih);
+        function tutupDialogPdf() { document.getElementById('modalPdfAnonim').classList.add('hidden'); }
+        function jalankanEksporPdf() {
+            const mode = document.getElementById('pdfMode').value;
+            const pilih = document.querySelector('input[name="pdfBahasa"]:checked');
+            const bahasa = pilih && pilih.value === 'en' ? 'en' : 'id';
+            try { localStorage.setItem('bahasaPdfAnonim', bahasa); } catch (e) {}
+            tutupDialogPdf();
+            eksporPdfAnonim(mode, bahasa);
         }
 
-        async function buatPdfAnonim(mode, judul, pilih) {
-            if (!bolehAksesAnonim()) return;
+        async function eksporPdfAnonim(mode, bahasa) {
+            if (!bolehAksesAnonim()) { tampilkanPesanError("Akses ditolak. Ekspor ini khusus Petugas Full dan Super Admin."); return; }
             if (!window.jspdf) { tampilkanPesanError("Pustaka PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman."); return; }
             const data = dataAnonimTerfilter();
             if (data.length === 0) { tampilkanPesanError("Tidak ada data Unknown Package untuk diekspor dengan filter saat ini."); return; }
             if (mode === 'kartu' && data.length > 100 && !confirm(`Ada ${data.length} paket, PDF kartu bisa besar dan lama dibuat. Lanjutkan?`)) return;
             const btnK = document.getElementById('btnPdfKartu'), btnT = document.getElementById('btnPdfTabel');
             btnK.disabled = true; btnT.disabled = true;
+            bahasaPdf = (bahasa === 'en') ? 'en' : 'id';
             setStatusPdf('Menyiapkan PDF...');
             try {
-                const peta = pilih.foto ? await ambilFotoUntukPdf(data) : {};
+                const T = tp();
+                const peta = await ambilFotoUntukPdf(data);
                 setStatusPdf('Membuat PDF...');
                 const { jsPDF } = window.jspdf;
-                const infoFilter = deskripsiFilterAnonim() + `  |  Jumlah: ${data.length} paket`;
+                const infoFilter = deskripsiFilterAnonim() + `  |  ${T.jumlah}: ${data.length} ${T.unitPaket}`;
                 let doc;
                 if (mode === 'kartu') {
                     doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                    const judul = T.judulKartu;
                     const yMulai = gambarKopPdf(doc, judul, infoFilter, false);
                     const tinggiKartu = 116, jarakKartu = 4;
                     const perHalaman = (yMulai + 2 * tinggiKartu + jarakKartu + 10 <= doc.internal.pageSize.getHeight()) ? 2 : 1;
                     data.forEach((r, i) => {
                         if (i % perHalaman === 0) { if (i > 0) doc.addPage(); gambarKopPdf(doc, judul, infoFilter); }
                         const y = yMulai + (i % perHalaman) * (tinggiKartu + jarakKartu);
-                        gambarKartuAnonim(doc, r, peta[String(r.id)] || [], 12, y, 186, tinggiKartu, i + 1, pilih);
+                        gambarKartuAnonim(doc, r, peta[String(r.id)] || [], 12, y, 186, tinggiKartu);
                     });
                 } else {
                     doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                    const judul = T.judulTabel;
                     const yMulaiTabel = gambarKopPdf(doc, judul, infoFilter, false);
-                    const N = (k, v) => pilih[k] ? (v || '-') : '.....';
-                    const body = data.map((r, i) => [i + 1, N('waktu_masuk', r.waktu_masuk), N('nama', r.nama), N('no_telp', r.no_telp), N('pengirim', r.pengirim), N('ciri_ciri', r.ciri_ciri), N('keterangan_tambahan', r.keterangan_tambahan), N('tempat', r.tempat), N('status', r.status), pilih.foto ? '' : '.....']);
+                    const body = data.map((r, i) => [i + 1, r.waktu_masuk || '-', r.nama || '-', r.no_telp || '-', r.pengirim || '-', r.ciri_ciri || '-', r.keterangan_tambahan || '-', r.tempat || '-', statusPdf(r.status), '']);
                     doc.autoTable({
                         startY: yMulaiTabel,
                         margin: { top: yMulaiTabel, left: 10, right: 10, bottom: 14 },
-                        head: [['No', 'Waktu Masuk', 'Nama', 'No. Telp', 'Pengirim', 'Ciri-ciri', 'Keterangan', 'Rak', 'Status', 'Foto']],
+                        head: [T.kolom],
                         body: body,
                         styles: { fontSize: 7.5, cellPadding: 1.5, valign: 'middle', overflow: 'linebreak' },
                         headStyles: { fillColor: [30, 41, 59] },
                         columnStyles: { 0: { cellWidth: 9 }, 9: { cellWidth: 20, minCellHeight: 17 } },
-                        didParseCell: (d) => { if (d.section === 'body' && d.cell.raw === '.....') d.cell.styles.textColor = [185, 185, 185]; },
                         didDrawCell: (d) => {
-                            if (pilih.foto && d.section === 'body' && d.column.index === 9) {
+                            if (d.section === 'body' && d.column.index === 9) {
                                 const rec = data[d.row.index];
                                 const f = (peta[String(rec.id)] || [])[0];
                                 if (f) gambarFit(doc, f, d.cell.x + 1, d.cell.y + 1, d.cell.width - 2, d.cell.height - 2);
@@ -2100,17 +2154,18 @@
                 const lb = doc.internal.pageSize.getWidth(), tg = doc.internal.pageSize.getHeight();
                 for (let i = 1; i <= total; i++) {
                     doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(120);
-                    doc.text(`Halaman ${i} / ${total}`, lb / 2, tg - 6, { align: 'center' });
+                    doc.text(`${T.halaman} ${i} / ${total}`, lb / 2, tg - 6, { align: 'center' });
                 }
                 const tglBerkas = new Date().toISOString().slice(0, 10);
-                doc.save(`Laporan_Unknown_Package_${mode}_${tglBerkas}.pdf`);
-                catatAuditLog(`Mengekspor ${data.length} Unknown Package ke PDF (${mode}) dengan judul "${judul}".`);
+                doc.save(T.berkas(mode, tglBerkas));
+                catatAuditLog(`Mengekspor ${data.length} Unknown Package ke PDF (${mode}, bahasa: ${bahasaPdf === 'en' ? 'English' : 'Indonesia'}).`);
                 setStatusPdf(`PDF berhasil dibuat (${data.length} paket).`);
             } catch (err) {
                 console.error("Gagal membuat PDF:", err);
                 setStatusPdf('');
                 tampilkanPesanError("Gagal membuat PDF. " + (err && err.message ? err.message : ''));
             } finally {
+                bahasaPdf = 'id';
                 btnK.disabled = false; btnT.disabled = false;
             }
         }
@@ -2208,7 +2263,7 @@
                 doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
                 doc.text(judul, pw / 2, yJudul, { align: 'center' });
                 doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
-                doc.text(`Dicetak: ${dapatkanWaktuSekarang()}  |  Petugas: ${namaPetugasSaatIni()}`, pw / 2, yJudul + 5, { align: 'center' });
+                doc.text(`${tp().dicetak}: ${dapatkanWaktuSekarang()}  |  ${tp().petugas}: ${namaPetugasSaatIni()}`, pw / 2, yJudul + 5, { align: 'center' });
                 const bf = doc.splitTextToSize(infoFilter || '', pw - 24)[0] || '';
                 doc.text(bf, pw / 2, yJudul + 9, { align: 'center' });
             }
@@ -2267,7 +2322,7 @@
                     </div>
                     <div style="display:flex">${sisiLogo(d.logoKanan)}</div>
                 </div>
-                <div style="text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:11pt;margin-top:3mm;color:#000">Unknown Package Report</div>`;
+                <div style="text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:11pt;margin-top:3mm;color:#000">JUDUL LAPORAN</div>`;
         }
         async function bukaTabKop() {
             await muatPengaturanKop();
@@ -2327,7 +2382,7 @@
             bacaFormKop();
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-            const y = kopPdf(doc, 'Unknown Package Report', 'Status: Semua  |  Jumlah: 0 paket', true, kopDraft);
+            const y = kopPdf(doc, 'CONTOH LAPORAN', 'Status: Semua  |  Jumlah: 0 paket', true, kopDraft);
             doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(90);
             doc.text('Ini hanya contoh. Isi laporan akan tampil di bawah kop ini.', 12, y + 6);
             doc.save('Contoh_Kop_Surat.pdf');
@@ -2340,14 +2395,14 @@
             try {
                 const { data, error } = await _supabase.from('paket').select('*');
                 if (error) throw error;
-
+                
                 const hasilSesuaiNama = data.filter(p => (p.nama && p.nama.toLowerCase().includes(kw)) || (p.stambuk && p.stambuk.toLowerCase().includes(kw)) );
                 window.dataHistorySantriSaja = hasilSesuaiNama.filter(p => p.status === 'Sudah Diambil');
                 const belumAmbil = hasilSesuaiNama.filter(p => p.status === 'Belum Diambil');
-
+                
                 box.classList.remove('hidden');
                 document.getElementById('areaHistoryPublik').classList.remove('hidden');
-
+                
                 if (hasilSesuaiNama.length === 0) {
                     box.innerHTML = `
                         <div class="p-6 bg-red-500/10 border border-red-500/30 rounded-2xl text-center">
@@ -2356,7 +2411,7 @@
                         </div>`;
                     return;
                 }
-
+                
                 if (belumAmbil.length === 0 && window.dataHistorySantriSaja.length > 0) {
                     box.innerHTML = `
                         <div class="p-6 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-center">
@@ -2424,7 +2479,7 @@
             }
         }
         function tutupModalHistoryPublik() { document.getElementById('modalHistoryPublik').classList.add('hidden'); }
-
+        
         document.addEventListener('click', function(e){
             const dropdown = document.getElementById('dropdownSugestiGuru');
             if(dropdown && e.target.id !== 'namaGuruInput') { dropdown.classList.add('hidden'); }
@@ -2442,30 +2497,164 @@
                 document.getElementById('landingPage').classList.remove('hidden');
             }
             renderFotoAnonimForm();
+            initMenuBar();
             perbaruiTampilanAuditLog();
         });
 
+        // =====================================================================
+        // MENU BAR (gaya aplikasi desktop)
+        // =====================================================================
+        let menuTerbuka = false;
+        function tutupSemuaMenu() {
+            document.querySelectorAll('#menuBar .open').forEach(e => e.classList.remove('open'));
+            menuTerbuka = false;
+        }
+        function initMenuBar() {
+            const bar = document.getElementById('menuBar');
+            if (!bar || bar.dataset.siap) return;
+            bar.dataset.siap = '1';
+            const bisaHover = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
+            bar.querySelectorAll('.mb-top').forEach(top => {
+                const label = top.querySelector(':scope > .mb-label');
+                label.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const sudahBuka = top.classList.contains('open');
+                    tutupSemuaMenu();
+                    if (!sudahBuka) { top.classList.add('open'); menuTerbuka = true; }
+                });
+                top.addEventListener('mouseenter', () => {
+                    if (menuTerbuka && bisaHover && !top.classList.contains('open')) {
+                        bar.querySelectorAll('.open').forEach(e => e.classList.remove('open'));
+                        top.classList.add('open');
+                    }
+                });
+            });
+            bar.querySelectorAll('.mb-item.has-sub').forEach(item => {
+                const bukaSub = () => {
+                    item.parentElement.querySelectorAll(':scope > .mb-item.open').forEach(s => { if (s !== item) s.classList.remove('open'); });
+                    item.classList.add('open');
+                };
+                item.addEventListener('mouseenter', () => { if (bisaHover) bukaSub(); });
+                item.addEventListener('click', (e) => {
+                    if (e.target.closest('.mb-item') !== item) return; // klik pada item di dalam submenu, biarkan item itu yang bekerja
+                    e.stopPropagation();
+                    bukaSub();
+                });
+            });
+            bar.querySelectorAll('.mb-item:not(.has-sub)').forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    if (!bisaHover) return;
+                    item.parentElement.querySelectorAll(':scope > .mb-item.open').forEach(s => s.classList.remove('open'));
+                });
+            });
+            document.addEventListener('click', () => tutupSemuaMenu());
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tutupSemuaMenu(); });
+        }
+        function tandaiMenuAktif(tabId) {
+            document.querySelectorAll('#menuBar .menu-aktif').forEach(e => e.classList.remove('menu-aktif'));
+            const el = document.getElementById(tabId);
+            if (!el) return;
+            el.classList.add('menu-aktif');
+            const top = el.closest('.mb-top');
+            if (top) { const lb = top.querySelector(':scope > .mb-label'); if (lb) lb.classList.add('menu-aktif'); }
+            const ket = document.getElementById('judulHalamanAktif');
+            if (ket) ket.innerText = el.dataset.judul || el.innerText.trim();
+        }
+        function tentangAplikasi() {
+            tampilkanPesanError("Package Apps\nSistem Pengarsipan Paket Pesantren\n\nOperator: " + namaPetugasSaatIni() + (userLoginAktif ? " (" + userLoginAktif.role + ")" : ""));
+        }
+
+        // =====================================================================
+        // GANTI PASSWORD (diri sendiri / diatur ulang oleh super admin)
+        // =====================================================================
+        function kolomAkun(akun) {
+            return (akun && akun.id !== undefined && akun.id !== null) ? ['id', akun.id] : ['username', akun ? akun.username : ''];
+        }
+        function bukaGantiPassword(idTarget) {
+            if (!userLoginAktif) return;
+            const admin = idTarget !== undefined && idTarget !== null && idTarget !== '';
+            let akunTarget = userLoginAktif;
+            if (admin) {
+                if (userLoginAktif.role !== 'superadmin') { tampilkanPesanError("Hanya Super Admin yang boleh mengubah password akun lain."); return; }
+                akunTarget = daftarUsers.find(x => String(x.id) === String(idTarget));
+                if (!akunTarget) { tampilkanPesanError("Akun tidak ditemukan. Muat ulang daftar akun lalu coba lagi."); return; }
+            }
+            const [kol, nilai] = kolomAkun(akunTarget);
+            document.getElementById('gpKolom').value = kol;
+            document.getElementById('gpNilai').value = String(nilai);
+            document.getElementById('gpAdmin').value = admin ? '1' : '';
+            document.getElementById('gpJudul').innerText = admin ? 'Atur Ulang Password Akun' : 'Ganti Password Saya';
+            document.getElementById('gpSub').innerText = admin
+                ? `Akun: ${akunTarget.username}. Password lama tidak diperlukan karena kamu Super Admin.`
+                : `Akun: ${akunTarget.nama || akunTarget.username}`;
+            document.getElementById('gpBoxLama').classList.toggle('hidden', admin);
+            ['gpLama', 'gpBaru', 'gpUlang'].forEach(id => { const e = document.getElementById(id); e.value = ''; e.type = 'password'; });
+            document.getElementById('gpTampil').checked = false;
+            document.getElementById('modalGantiPassword').classList.remove('hidden');
+            setTimeout(() => document.getElementById(admin ? 'gpBaru' : 'gpLama').focus(), 80);
+        }
+        function tutupGantiPassword() { document.getElementById('modalGantiPassword').classList.add('hidden'); }
+        function gpTampilkan(on) { ['gpLama', 'gpBaru', 'gpUlang'].forEach(id => { document.getElementById(id).type = on ? 'text' : 'password'; }); }
+        async function simpanGantiPassword(e) {
+            e.preventDefault();
+            if (!userLoginAktif) return;
+            const admin = document.getElementById('gpAdmin').value === '1';
+            const kol = document.getElementById('gpKolom').value;
+            const nilai = document.getElementById('gpNilai').value;
+            const lama = document.getElementById('gpLama').value.trim();
+            const baru = document.getElementById('gpBaru').value.trim();
+            const ulang = document.getElementById('gpUlang').value.trim();
+            if (admin && userLoginAktif.role !== 'superadmin') { tampilkanPesanError("Hanya Super Admin yang boleh mengubah password akun lain."); return; }
+            if (!admin && !lama) { tampilkanPesanError("Isi password lama dulu."); return; }
+            if (baru.length < 4) { tampilkanPesanError("Password baru minimal 4 karakter."); return; }
+            if (baru !== ulang) { tampilkanPesanError("Ulangi password baru tidak sama. Periksa lagi."); return; }
+            if (!admin && baru === lama) { tampilkanPesanError("Password baru harus berbeda dari password lama."); return; }
+            const btn = document.getElementById('gpSimpan');
+            btn.disabled = true;
+            try {
+                if (!admin) {
+                    const { data: cocok, error: e1 } = await _supabase.from('users').select(kol).eq(kol, nilai).eq('password', lama).limit(1);
+                    if (e1) throw e1;
+                    if (!cocok || cocok.length === 0) { tampilkanPesanError("Password lama salah."); return; }
+                }
+                const { data: hasil, error: e2 } = await _supabase.from('users').update({ password: baru }).eq(kol, nilai).select(kol);
+                if (e2) throw e2;
+                if (!hasil || hasil.length === 0) { tampilkanPesanError("Perubahan tidak diterapkan. Kemungkinan tabel 'users' di Supabase belum mengizinkan perubahan data (aturan RLS)."); return; }
+                const namaAkun = admin ? ((daftarUsers.find(x => String(x[kol]) === String(nilai)) || {}).username || nilai) : namaPetugasSaatIni();
+                catatAuditLog(admin ? `Mengatur ulang password akun: ${namaAkun}` : `Mengubah password akun sendiri.`);
+                tutupGantiPassword();
+                if (userLoginAktif.role === 'superadmin') muatDaftarPenggunaPetugas();
+                tampilkanPesanError(admin ? `Password akun ${namaAkun} berhasil diubah.` : "Password kamu berhasil diubah. Pakai password baru saat login berikutnya.");
+            } catch (err) {
+                console.error(err);
+                tampilkanPesanError("Gagal mengubah password: " + (err && err.message ? err.message : 'kesalahan tidak diketahui'));
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
         function switchTab(tabId) {
-            // Penjagaan akses: Unknown Package hanya untuk petugas_full & superadmin
+            // Penjagaan akses: tab Unknown Package hanya untuk petugas_full & superadmin
             if (tabId === 'navTabAnonim' && !bolehAksesAnonim()) {
-                tampilkanPesanError("Akses ditolak. Menu ini khusus Petugas Full dan Super Admin.");
+                tampilkanPesanError("Akses ditolak. Tab ini khusus Petugas Full dan Super Admin.");
                 return;
             }
-            // Kelola Kop & Akun: hanya superadmin
-            if ((tabId === 'navTabKop' || tabId === 'navTabUsers') && !(userLoginAktif && userLoginAktif.role === 'superadmin')) {
-                tampilkanPesanError("Akses ditolak. Menu ini khusus Super Admin.");
+            // Tab Pengaturan Kop: hanya superadmin
+            if (tabId === 'navTabKop' && !(userLoginAktif && userLoginAktif.role === 'superadmin')) {
+                tampilkanPesanError("Akses ditolak. Tab ini khusus Super Admin.");
                 return;
             }
             if (tabId !== 'navTabAnonim') tutupKamera();
-            ['navTabInput', 'navTabInputGuru', 'navTabAmbil', 'navTabAmbilGuru', 'navTabAnalisis', 'navTabAudit', 'navTabAnonim', 'navTabKop', 'navTabUsers'].forEach(t => {
-                const el = document.getElementById(t);
-                if(el) { el.classList.replace('bg-indigo-600', 'bg-gray-200'); el.classList.replace('text-white', 'text-gray-700'); }
-            });
-            const activeTab = document.getElementById(tabId);
-            if(activeTab) { activeTab.classList.replace('bg-gray-200', 'bg-indigo-600'); activeTab.classList.replace('text-gray-700', 'text-white'); }
-            ['kontenTabInput', 'kontenTabInputGuru', 'kontenTabAmbil', 'kontenTabAmbilGuru', 'kontenTabAnalisis', 'kontenTabAudit', 'kontenTabAnonim', 'kontenTabKop', 'kontenTabUsers'].forEach(c => {
-                document.getElementById(c).classList.add('hidden');
-            });
+            tandaiMenuAktif(tabId);
+            document.getElementById('kontenTabInput').classList.add('hidden');
+            document.getElementById('kontenTabInputGuru').classList.add('hidden');
+            document.getElementById('kontenTabAmbil').classList.add('hidden');
+            document.getElementById('kontenTabAmbilGuru').classList.add('hidden');
+            document.getElementById('kontenTabAnalisis').classList.add('hidden');
+            document.getElementById('kontenTabAudit').classList.add('hidden');
+            document.getElementById('kontenTabAnonim').classList.add('hidden');
+            document.getElementById('kontenTabKop').classList.add('hidden');
+            document.getElementById('kontenTabUsers').classList.add('hidden');
             if(tabId === 'navTabInput') document.getElementById('kontenTabInput').classList.remove('hidden');
             if(tabId === 'navTabInputGuru') { document.getElementById('kontenTabInputGuru').classList.remove('hidden'); setTimeout(()=> { document.getElementById('namaGuruInput').focus(); }, 50); }
             if(tabId === 'navTabAmbil') document.getElementById('kontenTabAmbil').classList.remove('hidden');
@@ -2474,7 +2663,7 @@
             if(tabId === 'navTabAudit') { document.getElementById('kontenTabAudit').classList.remove('hidden'); perbaruiTampilanAuditLog(); }
             if(tabId === 'navTabAnonim') { document.getElementById('kontenTabAnonim').classList.remove('hidden'); muatDataAnonim(); }
             if(tabId === 'navTabKop') { document.getElementById('kontenTabKop').classList.remove('hidden'); bukaTabKop(); }
-            if(tabId === 'navTabUsers') { document.getElementById('kontenTabUsers').classList.remove('hidden'); muatDaftarPenggunaPetugas(); }
+            if(tabId === 'navTabUsers') document.getElementById('kontenTabUsers').classList.remove('hidden');
         }
     </script>
 </body>
