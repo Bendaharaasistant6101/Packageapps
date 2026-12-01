@@ -131,6 +131,7 @@
                 <div class="mb-drop">
                     <div class="mb-item hidden" id="navTabUsers" data-judul="0511. Kelola Akun" onclick="tutupSemuaMenu(); switchTab('navTabUsers')">0511. Kelola Akun</div>
                     <div class="mb-item hidden" id="navTabKop" data-judul="0512. Pengaturan Kop Surat" onclick="tutupSemuaMenu(); switchTab('navTabKop')">0512. Pengaturan Kop Surat</div>
+                    <div class="mb-item hidden" id="navTabImpor" data-judul="0513. Impor Data Induk (Excel)" onclick="tutupSemuaMenu(); switchTab('navTabImpor')">0513. Impor Data Induk (Excel)</div>
                 </div>
             </div>
             <div class="mb-top" id="menuHelp">
@@ -255,13 +256,15 @@
                     <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  📌  Status:</label> <select id="filterStatusInput" onchange="jalankanFilterDashboardAmbil()" class="p-1.5 border rounded-lg bg-white font-bold text-slate-700 focus:outline-none"> <option value="Semua">Semua Status</option> <option value="Belum Diambil">Belum Diambil</option> <option value="Sudah Diambil">Sudah Diambil</option> </select> </div>
                     <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  🔍  Cari:</label> <input type="text" id="cariDashboardAmbil" placeholder="Ketik nama / stambuk..." oninput="jalankanFilterDashboardAmbil()" class="p-1.5 border-2 border-indigo-400 rounded-lg bg-white font-bold w-48 placeholder-gray-400 focus:outline-none focus:border-indigo-600"> </div>
                     <button onclick="resetSemuaFilterAmbil()" class="bg-gray-500 text-white px-2.5 py-1.5 rounded-lg font-bold">Reset Filter</button>
+                    <button type="button" id="btnHapusMassalSantri" onclick="bukaHapusMassal('santri')" class="hidden bg-red-700 hover:bg-red-800 text-white px-2.5 py-1.5 rounded-lg font-black">  🗑️  Hapus Terpilih (<span>0</span>)</button>
                 </div>
                 <button onclick="eksporKeExcel('siswa')" class="bg-emerald-700 text-white text-xs px-3 py-1.5 rounded-lg font-bold">  📥  Ekspor Paket Santri ke Excel (.xlsx)</button>
             </div>
             <div class="overflow-auto border rounded-xl flex-grow">
-                <table class="w-full text-left text-[11px] border-collapse min-w-[2200px] table-fixed">
+                <table class="w-full text-left text-[11px] border-collapse min-w-[2240px] table-fixed">
                     <thead class="bg-slate-800 text-white sticky top-0">
                         <tr>
+                            <th class="p-2 w-[36px] text-center"><input type="checkbox" id="cbSemuaSantri" title="Pilih semua hasil filter" onchange="togglePilihSemua('santri', this.checked)"></th>
                             <th class="p-2 w-[100px]">Stambuk</th>
                             <th class="p-2 w-[180px]">Nama</th>
                             <th class="p-2 w-[80px]">Kelas</th>
@@ -292,13 +295,15 @@
                     <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  📌  Status:</label> <select id="filterStatusGuru" onchange="renderTabelAmbilGuru()" class="p-1.5 border rounded-lg bg-white font-bold text-purple-800 focus:outline-none"> <option value="Semua">Semua Status</option> <option value="Belum Diambil">Belum Diambil</option> <option value="Sudah Diambil">Sudah Diambil</option> </select> </div>
                     <div class="flex items-center gap-1.5"> <label class="font-bold text-gray-700">  🔍  Cari:</label> <input type="text" id="cariAmbilGuruInput" placeholder="Ketik nama guru..." oninput="renderTabelAmbilGuru()" class="p-1.5 border-2 border-purple-400 rounded-lg bg-white font-bold w-48 placeholder-gray-400 focus:outline-none"> </div>
                     <button onclick="resetFilterAmbilGuru()" class="bg-gray-500 text-white px-2.5 py-1.5 rounded-lg font-bold">Reset</button>
+                    <button type="button" id="btnHapusMassalGuru" onclick="bukaHapusMassal('guru')" class="hidden bg-red-700 hover:bg-red-800 text-white px-2.5 py-1.5 rounded-lg font-black">  🗑️  Hapus Terpilih (<span>0</span>)</button>
                 </div>
                 <button onclick="eksporKeExcel('guru')" class="bg-purple-700 text-white text-xs px-3 py-1.5 rounded-lg font-bold">  📥  Ekspor Paket Guru ke Excel (.xlsx)</button>
             </div>
             <div class="overflow-auto border rounded-xl flex-grow">
-                <table class="w-full text-left text-[11px] border min-w-[1600px] table-fixed">
+                <table class="w-full text-left text-[11px] border min-w-[1640px] table-fixed">
                     <thead class="bg-purple-900 text-white sticky top-0">
                         <tr>
+                            <th class="p-2 w-[36px] text-center"><input type="checkbox" id="cbSemuaGuru" title="Pilih semua hasil filter" onchange="togglePilihSemua('guru', this.checked)"></th>
                             <th class="p-2 w-[180px]">Nama Guru</th>
                             <th class="p-2 w-[80px]">Kamar</th>
                             <th class="p-2 w-[80px]">Tahun</th>
@@ -396,6 +401,46 @@
                     </thead>
                     <tbody id="tabelBodyAnonim" class="divide-y"></tbody>
                 </table>
+            </div>
+        </div>
+
+        <!-- TAB 8: IMPOR DATA INDUK DARI EXCEL (Super Admin) -->
+        <div id="kontenTabImpor" class="hidden flex-grow flex flex-col overflow-y-auto gap-3">
+            <div class="bg-slate-50 p-4 rounded-2xl border text-xs space-y-3">
+                <div>
+                    <h3 class="font-black text-slate-800 mb-1">  📊  Impor / Perbarui Data Induk dari Excel</h3>
+                    <p class="text-[11px] text-gray-500">Data induk dipakai untuk mengisi nama, kelas, dan lainnya secara otomatis saat input paket. Alurnya: unduh data saat ini (atau template kosong), ubah di Excel, unggah kembali, periksa pratinjau, lalu terapkan. Baris baru ditambahkan, baris yang sudah ada diperbarui. <b>Tidak ada data yang dihapus</b>, dan kolom yang dikosongkan di Excel tidak menimpa data lama.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="font-bold text-gray-700">Data yang diubah:</div>
+                    <label class="flex items-center gap-1.5 font-semibold cursor-pointer"><input type="radio" name="imporTipe" value="santri" checked onchange="imporGantiTipe()"> Santri</label>
+                    <label class="flex items-center gap-1.5 font-semibold cursor-pointer"><input type="radio" name="imporTipe" value="guru" onchange="imporGantiTipe()"> Guru</label>
+                </div>
+                <div id="imporKolomInfo" class="text-[11px] bg-white border rounded-lg p-2 text-gray-600"></div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="imporUnduhTemplate()" class="bg-slate-600 hover:bg-slate-700 text-white font-bold px-3 py-1.5 rounded-lg">  📄  Unduh Template Kosong</button>
+                    <button type="button" onclick="imporUnduhDataSaatIni()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg">  📥  Unduh Data Saat Ini</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="file" id="imporFile" accept=".xlsx,.xls,.csv" onchange="imporBacaFile(this)" class="text-xs border rounded-lg bg-white p-1.5">
+                    <span id="imporStatusBaca" class="text-[11px] text-gray-500"></span>
+                </div>
+            </div>
+            <div id="imporPratinjau" class="hidden bg-white p-4 rounded-2xl border text-xs space-y-3">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="imporRingkasan"></div>
+                <div id="imporDilewati" class="hidden text-[11px] bg-red-50 border border-red-200 text-red-800 rounded-lg p-2 max-h-32 overflow-auto"></div>
+                <div class="overflow-auto border rounded-lg max-h-80">
+                    <table class="w-full text-left text-[11px]">
+                        <thead class="bg-slate-800 text-white sticky top-0"><tr id="imporHeadTabel"></tr></thead>
+                        <tbody id="imporBodyTabel" class="divide-y"></tbody>
+                    </table>
+                </div>
+                <p id="imporCatatanBatas" class="text-[10px] text-gray-400"></p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="imporBtnTerapkan" onclick="imporTerapkan()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-black px-4 py-2 rounded-lg disabled:opacity-40">✅ Terapkan ke Database</button>
+                    <button type="button" onclick="imporBatal()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold px-3 py-2 rounded-lg">Batal</button>
+                    <span id="imporProgres" class="text-[11px] font-bold text-indigo-700"></span>
+                </div>
             </div>
         </div>
 
@@ -527,6 +572,21 @@
     </div>
 
     <!-- MODAL GANTI PASSWORD -->
+    <div id="modalHapusMassal" class="fixed inset-0 bg-black/70 z-[95] flex justify-center items-center hidden no-print p-4">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-md border shadow-2xl text-gray-800">
+            <h3 class="font-black text-sm text-red-700 uppercase tracking-wide">🗑️ Hapus Paket Terpilih</h3>
+            <p id="hmRingkas" class="text-xs font-semibold mt-2"></p>
+            <div id="hmDaftar" class="mt-2 text-[11px] bg-slate-50 border rounded-lg p-2 max-h-40 overflow-auto"></div>
+            <p id="hmPeringatan" class="hidden mt-2 text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2"></p>
+            <p class="text-[11px] text-gray-500 mt-2">Penghapusan bersifat permanen dan tidak bisa dibatalkan. Ketik <b>HAPUS</b> untuk melanjutkan.</p>
+            <input type="text" id="hmKonfirmasi" autocomplete="off" oninput="hmCekKonfirmasi()" class="w-full mt-1 p-2.5 border rounded-xl font-bold text-xs focus:outline-none focus:border-red-600" placeholder="HAPUS">
+            <div class="flex justify-end gap-2 mt-3 text-xs">
+                <button type="button" onclick="tutupHapusMassal()" class="px-4 py-2 rounded-xl bg-gray-200 hover:bg-gray-300 font-bold">Batal</button>
+                <button type="button" id="hmTombol" onclick="jalankanHapusMassal()" disabled class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white font-black disabled:opacity-40">Hapus Sekarang</button>
+            </div>
+        </div>
+    </div>
+
     <div id="modalGantiPassword" class="fixed inset-0 bg-black/70 z-[95] flex justify-center items-center hidden no-print p-4">
         <div class="bg-white rounded-2xl p-6 w-full max-w-sm border shadow-2xl text-gray-800">
             <h3 id="gpJudul" class="font-black text-sm text-slate-900 uppercase tracking-wide">Ganti Password</h3>
@@ -716,7 +776,7 @@
     <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
     <script>
         const SUPABASE_URL = "https://eimdfqhkjfocelsqkxql.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_XC4q-eA0TQWrgknkkDJ3UQ_WM3TGD-a";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpbWRmcWhramZvY2Vsc3FreHFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxNzUwODksImV4cCI6MjA5ODc1MTA4OX0.EME9M9cSy9FvfHvcx2gMPkp1H5Dj4YaKufPRsAyon8Tf";
         const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // ===== PENGATURAN (silakan ubah) =====
@@ -855,7 +915,7 @@
         function bukaModalLoginAdmin() { document.getElementById('modalLoginAdmin').classList.remove('hidden'); document.getElementById('loginUsername').value = ''; document.getElementById('loginPassword').value = ''; setTimeout(() => { document.getElementById('loginUsername').focus(); }, 120); }
         function tutupModalLoginAdmin() { document.getElementById('modalLoginAdmin').classList.add('hidden'); }
 
-        async function pr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8() {
+        async function prahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8() {
             try {
                 let seluruhSantri = [];
                 let barisMulai = 0;
@@ -1077,6 +1137,8 @@
             // Tab Pengaturan Kop: hanya superadmin
             const btnKopTab = document.getElementById('navTabKop');
             if(userLoginAktif.role === 'superadmin') btnKopTab.classList.remove('hidden'); else btnKopTab.classList.add('hidden');
+            const btnImporTab = document.getElementById('navTabImpor');
+            if(btnImporTab) { if(userLoginAktif.role === 'superadmin') btnImporTab.classList.remove('hidden'); else btnImporTab.classList.add('hidden'); }
             // Menu Pengaturan (Kelola Akun + Kop Surat): hanya superadmin
             document.getElementById('menuPengaturan').classList.toggle('hidden', userLoginAktif.role !== 'superadmin');
             // Tab Unknown Package: hanya petugas_full & superadmin
@@ -1089,7 +1151,7 @@
             catatAuditLog(`Berhasil login ke dalam sistem.`);
             resetTimerTidakAktif();
             switchTab('navTabInput');
-            pr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8();
+            prahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8();
             muatDataKomplit();
             muatPengaturanKop();
             if(bolehAksesAnonim()) { muatDataAnonim(); }
@@ -1197,6 +1259,7 @@
             if(tbodyAmbil) {
                 tbodyAmbil.innerHTML = dataPaketTerfilter.map(p => `
                     <tr class="border-b text-slate-700 font-medium hover:bg-slate-50/80 transition ${kelasBarisMenumpuk(p)}">
+                        <td class="p-2 text-center"><input type="checkbox" class="cbHapus" data-tipe="santri" data-id="${esc(p.id)}" ${pilihanHapus.santri.has(String(p.id)) ? 'checked' : ''} onchange="togglePilihHapus('santri', this.dataset.id, this.checked)"></td>
                         <td class="p-2 font-mono font-bold text-slate-900">${esc(p.stambuk)}</td>
                         <td class="p-2 font-bold text-slate-900">${esc(p.nama)}</td>
                         <td class="p-2">${esc(p.kelas)}</td>
@@ -1222,6 +1285,7 @@
                     </tr>
                 `).join('');
             }
+            perbaruiTombolHapusMassal('santri');
             perbaruiStatistikDashboard();
         }
 
@@ -1243,8 +1307,10 @@
                 return matchTgl && matchStatus && matchCari;
             });
 
+            dataGuruTerfilter = dataGuru;
             tbody.innerHTML = dataGuru.map(g => `
                 <tr class="border-b text-slate-700 hover:bg-slate-50 transition ${kelasBarisMenumpuk(g)}">
+                    <td class="p-2 text-center"><input type="checkbox" class="cbHapus" data-tipe="guru" data-id="${esc(g.id)}" ${pilihanHapus.guru.has(String(g.id)) ? 'checked' : ''} onchange="togglePilihHapus('guru', this.dataset.id, this.checked)"></td>
                     <td class="p-2 font-bold text-slate-900">${esc(g.nama)}</td>
                     <td class="p-2 font-semibold text-purple-700">${esc(g.kelas)}</td>
                     <td class="p-2 text-gray-500">${esc(g.rayon || '-')}</td>
@@ -1266,6 +1332,7 @@
                 </tr>
             `).join('');
             
+            perbaruiTombolHapusMassal('guru');
             const logGuruTerkini = document.getElementById('tabelBodyLogGuruTerkini');
             if(logGuruTerkini) {
                 let dataGuruTerkini = databasePaket.filter(p => p.keterangan === 'guru');
@@ -1407,6 +1474,7 @@
                 const { data, error } = await _supabase.from('paket').select('*').order('id', { ascending: false });
                 if (error) throw error;
                 databasePaket = data || [];
+                pangkasPilihanHapus();
                 jalankanFilterDashboardAmbil();
                 renderTabelAmbilGuru();
                 buatGrafikAnalisisStatistik();
@@ -2633,6 +2701,338 @@
             }
         }
 
+        // =====================================================================
+        // HAPUS PAKET MASSAL
+        // =====================================================================
+        let pilihanHapus = { santri: new Set(), guru: new Set() };
+        let dataGuruTerfilter = [];
+        let hapusMassalTipe = null;
+
+        function daftarTerfilterHapus(tipe) { return tipe === 'santri' ? dataPaketTerfilter : dataGuruTerfilter; }
+        function pangkasPilihanHapus() {
+            const ada = new Set(databasePaket.map(p => String(p.id)));
+            ['santri', 'guru'].forEach(t => { [...pilihanHapus[t]].forEach(id => { if (!ada.has(id)) pilihanHapus[t].delete(id); }); });
+        }
+        function togglePilihHapus(tipe, id, cek) {
+            if (cek) pilihanHapus[tipe].add(String(id)); else pilihanHapus[tipe].delete(String(id));
+            perbaruiTombolHapusMassal(tipe);
+        }
+        function togglePilihSemua(tipe, cek) {
+            daftarTerfilterHapus(tipe).forEach(p => { if (cek) pilihanHapus[tipe].add(String(p.id)); else pilihanHapus[tipe].delete(String(p.id)); });
+            document.querySelectorAll('input.cbHapus[data-tipe="' + tipe + '"]').forEach(cb => { cb.checked = !!cek; });
+            perbaruiTombolHapusMassal(tipe);
+        }
+        function perbaruiTombolHapusMassal(tipe) {
+            const btn = document.getElementById(tipe === 'santri' ? 'btnHapusMassalSantri' : 'btnHapusMassalGuru');
+            const cbAll = document.getElementById(tipe === 'santri' ? 'cbSemuaSantri' : 'cbSemuaGuru');
+            const n = pilihanHapus[tipe].size;
+            if (btn) { btn.classList.toggle('hidden', n === 0); const sp = btn.querySelector('span'); if (sp) sp.innerText = n; }
+            if (cbAll) {
+                const daftar = daftarTerfilterHapus(tipe);
+                const dipilih = daftar.filter(p => pilihanHapus[tipe].has(String(p.id))).length;
+                cbAll.checked = daftar.length > 0 && dipilih === daftar.length;
+                cbAll.indeterminate = dipilih > 0 && dipilih < daftar.length;
+            }
+        }
+        function bukaHapusMassal(tipe) {
+            const terpilih = databasePaket.filter(p => pilihanHapus[tipe].has(String(p.id)));
+            if (terpilih.length === 0) { tampilkanPesanError("Belum ada paket yang dipilih."); return; }
+            hapusMassalTipe = tipe;
+            const belum = terpilih.filter(p => p.status === 'Belum Diambil').length;
+            document.getElementById('hmRingkas').innerText = `${terpilih.length} paket ${tipe === 'guru' ? 'guru' : 'santri'} akan dihapus permanen dari database.`;
+            const tampil = terpilih.slice(0, 8).map(p => `<div>• ${esc(p.nama)} <span class="text-gray-400">(${esc(p.jenis_paket || '-')}, ${esc(p.status || '-')})</span></div>`).join('');
+            const sisa = terpilih.length > 8 ? `<div class="text-gray-400 mt-1">...dan ${terpilih.length - 8} paket lainnya</div>` : '';
+            document.getElementById('hmDaftar').innerHTML = tampil + sisa;
+            const w = document.getElementById('hmPeringatan');
+            if (belum > 0) { w.innerText = `⚠️ ${belum} paket di antaranya masih berstatus Belum Diambil.`; w.classList.remove('hidden'); } else { w.classList.add('hidden'); }
+            document.getElementById('hmKonfirmasi').value = '';
+            document.getElementById('hmTombol').disabled = true;
+            document.getElementById('modalHapusMassal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('hmKonfirmasi').focus(), 100);
+        }
+        function tutupHapusMassal() { document.getElementById('modalHapusMassal').classList.add('hidden'); }
+        function hmCekKonfirmasi() {
+            document.getElementById('hmTombol').disabled = document.getElementById('hmKonfirmasi').value.trim().toUpperCase() !== 'HAPUS';
+        }
+        async function jalankanHapusMassal() {
+            const tipe = hapusMassalTipe;
+            if (!tipe) return;
+            const terpilih = databasePaket.filter(p => pilihanHapus[tipe].has(String(p.id)));
+            if (terpilih.length === 0) { tutupHapusMassal(); return; }
+            const tombol = document.getElementById('hmTombol');
+            tombol.disabled = true; tombol.innerText = 'Menghapus...';
+            let terhapus = 0, pesanGagal = '';
+            try {
+                for (let i = 0; i < terpilih.length; i += 100) {
+                    const potong = terpilih.slice(i, i + 100);
+                    const { data, error } = await _supabase.from('paket').delete().in('id', potong.map(p => p.id)).select('id');
+                    if (error) { pesanGagal = error.message || 'kesalahan tidak diketahui'; break; }
+                    terhapus += (data || []).length;
+                }
+            } catch (e) {
+                pesanGagal = (e && e.message) || 'kesalahan jaringan';
+            }
+            tombol.innerText = 'Hapus Sekarang';
+            tutupHapusMassal();
+            const contoh = terpilih.slice(0, 5).map(p => p.nama).join(', ') + (terpilih.length > 5 ? ', dll.' : '');
+            catatAuditLog(`Hapus massal paket ${tipe}: ${terhapus} dari ${terpilih.length} paket dihapus (${contoh})`);
+            pilihanHapus[tipe].clear();
+            await muatDataKomplit();
+            if (pesanGagal) tampilkanPesanError(`Hanya ${terhapus} dari ${terpilih.length} paket yang terhapus. Sisanya gagal: ${pesanGagal}`);
+            else if (terhapus < terpilih.length) tampilkanPesanError(`Hanya ${terhapus} dari ${terpilih.length} paket yang terhapus. Database menolak sebagian penghapusan, periksa kebijakan RLS tabel paket.`);
+            else tampilkanPesanError(`Berhasil menghapus ${terhapus} paket.`);
+        }
+
+        // =====================================================================
+        // IMPOR DATA INDUK DARI EXCEL
+        // =====================================================================
+        const IMPOR_SKEMA = {
+            santri: {
+                label: 'Santri', tabel: 'mahasiswa', kunci: 'stambuk',
+                kolom: ['stambuk', 'nama', 'kelas', 'rayon', 'daerah', 'orangtua'],
+                judul: { stambuk: 'Stambuk', nama: 'Nama', kelas: 'Kelas', rayon: 'Rayon', daerah: 'Daerah', orangtua: 'Orangtua' },
+                wajib: ['stambuk', 'nama'],
+                alias: {
+                    stambuk: ['stambuk', 'no stambuk', 'nomor stambuk', 'nis'],
+                    nama: ['nama', 'nama santri'],
+                    kelas: ['kelas'],
+                    rayon: ['rayon'],
+                    daerah: ['daerah', 'asal', 'asal daerah'],
+                    orangtua: ['orangtua', 'orang tua', 'wali', 'nama wali', 'nama orangtua']
+                },
+                contoh: ['12345', 'Ahmad Fulan', '6A', 'Rayon 1', 'Jakarta', 'Bapak Fulan']
+            },
+            guru: {
+                label: 'Guru', tabel: 'guru', kunci: 'nama',
+                kolom: ['nama', 'kamar', 'tahun'],
+                judul: { nama: 'Nama', kamar: 'Kamar', tahun: 'Tahun' },
+                wajib: ['nama'],
+                alias: { nama: ['nama', 'nama guru'], kamar: ['kamar'], tahun: ['tahun', 'angkatan'] },
+                contoh: ['Ustadz Fulan', 'A1', '2024']
+            }
+        };
+        let imporHasil = null;
+
+        function imporTipeAktif() {
+            const r = document.querySelector('input[name="imporTipe"]:checked');
+            return r ? r.value : 'santri';
+        }
+        function imporGantiTipe() {
+            const sk = IMPOR_SKEMA[imporTipeAktif()];
+            document.getElementById('imporKolomInfo').innerHTML = `Kolom Excel (baris pertama sebagai judul): <b>${sk.kolom.map(k => sk.judul[k]).join(', ')}</b>. Wajib diisi: <b>${sk.wajib.map(k => sk.judul[k]).join(', ')}</b>. Pencocokan data lama memakai <b>${sk.judul[sk.kunci]}</b>.`;
+            imporBatal();
+        }
+        function imporBatal() {
+            imporHasil = null;
+            const f = document.getElementById('imporFile'); if (f) f.value = '';
+            const p = document.getElementById('imporPratinjau'); if (p) p.classList.add('hidden');
+            const st = document.getElementById('imporStatusBaca'); if (st) st.innerText = '';
+            const pr = document.getElementById('imporProgres'); if (pr) pr.innerText = '';
+        }
+        function imporNormHeader(h) { return String(h == null ? '' : h).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+        function imporSel(v) { return v == null ? '' : String(v).trim(); }
+
+        async function imporAmbilDataDB(tipe) {
+            const sk = IMPOR_SKEMA[tipe];
+            let semua = [], mulai = 0;
+            for (;;) {
+                const { data, error } = await _supabase.from(sk.tabel).select('*').range(mulai, mulai + 999);
+                if (error) throw error;
+                if (!data || data.length === 0) break;
+                semua = semua.concat(data);
+                if (data.length < 1000) break;
+                mulai += 1000;
+            }
+            return semua;
+        }
+        // Nama kolom asli di database (mis. "nama" atau "Nama"), diambil dari baris pertama
+        function imporPetaKolomDB(tipe, barisDB) {
+            const sk = IMPOR_SKEMA[tipe];
+            const peta = {};
+            const contoh = barisDB.length ? Object.keys(barisDB[0]) : [];
+            sk.kolom.forEach(k => { peta[k] = contoh.find(c => c.toLowerCase() === k) || k; });
+            return peta;
+        }
+        function imporKunci(tipe, nilai) {
+            const v = imporSel(nilai);
+            return tipe === 'guru' ? v.toLowerCase() : v;
+        }
+
+        function imporUnduhTemplate() {
+            const sk = IMPOR_SKEMA[imporTipeAktif()];
+            const ws = XLSX.utils.aoa_to_sheet([sk.kolom.map(k => sk.judul[k]), sk.contoh]);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Data ' + sk.label);
+            XLSX.writeFile(wb, 'Template_Data_Induk_' + sk.label + '.xlsx');
+        }
+        async function imporUnduhDataSaatIni() {
+            const tipe = imporTipeAktif(), sk = IMPOR_SKEMA[tipe];
+            const st = document.getElementById('imporStatusBaca');
+            st.innerText = 'Mengambil data dari database...';
+            try {
+                const db = await imporAmbilDataDB(tipe);
+                const peta = imporPetaKolomDB(tipe, db);
+                const aoa = [sk.kolom.map(k => sk.judul[k])].concat(db.map(r => sk.kolom.map(k => imporSel(r[peta[k]]))));
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Data ' + sk.label);
+                XLSX.writeFile(wb, 'Data_Induk_' + sk.label + '.xlsx');
+                st.innerText = `${db.length} baris diunduh.`;
+            } catch (e) {
+                st.innerText = '';
+                tampilkanPesanError("Gagal mengambil data induk: " + ((e && e.message) || 'kesalahan tidak diketahui'));
+            }
+        }
+
+        async function imporBacaFile(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const tipe = imporTipeAktif(), sk = IMPOR_SKEMA[tipe];
+            const st = document.getElementById('imporStatusBaca');
+            document.getElementById('imporPratinjau').classList.add('hidden');
+            imporHasil = null;
+            st.innerText = 'Membaca file...';
+            try {
+                const buf = await file.arrayBuffer();
+                const wb = XLSX.read(buf, { type: 'array' });
+                const ws = wb.Sheets[wb.SheetNames[0]];
+                const mentah = XLSX.utils.sheet_to_json(ws, { defval: '', raw: false });
+                if (mentah.length === 0) { st.innerText = ''; tampilkanPesanError("File kosong atau tidak ada baris data di bawah judul kolom."); return; }
+
+                // petakan judul kolom Excel ke kolom standar
+                const headerExcel = Object.keys(mentah[0]);
+                const petaHeader = {};
+                sk.kolom.forEach(k => {
+                    const h = headerExcel.find(x => sk.alias[k].includes(imporNormHeader(x)));
+                    if (h !== undefined) petaHeader[k] = h;
+                });
+                const hilang = sk.wajib.filter(k => !(k in petaHeader));
+                if (hilang.length) {
+                    st.innerText = '';
+                    tampilkanPesanError(`Kolom wajib tidak ditemukan: ${hilang.map(k => sk.judul[k]).join(', ')}.\nJudul kolom yang terbaca: ${headerExcel.join(', ') || '(kosong)'}.\nGunakan "Unduh Template Kosong" supaya judulnya sesuai.`);
+                    return;
+                }
+
+                st.innerText = 'Membandingkan dengan database...';
+                const db = await imporAmbilDataDB(tipe);
+                const petaDB = imporPetaKolomDB(tipe, db);
+                const dbMap = new Map();
+                db.forEach(r => { const kk = imporKunci(tipe, r[petaDB[sk.kunci]]); if (kk && !dbMap.has(kk)) dbMap.set(kk, r); });
+
+                const hasil = { tipe, petaDB, baru: [], ubah: [], sama: [], lewati: [], total: mentah.length };
+                const terlihat = new Set();
+                mentah.forEach((baris, idx) => {
+                    const noBaris = idx + 2; // baris 1 = judul
+                    const rec = {};
+                    sk.kolom.forEach(k => { rec[k] = (k in petaHeader) ? imporSel(baris[petaHeader[k]]) : ''; });
+                    if (sk.kolom.every(k => rec[k] === '')) return; // baris kosong, abaikan tanpa dihitung
+                    const kosongWajib = sk.wajib.filter(k => rec[k] === '');
+                    if (kosongWajib.length) { hasil.lewati.push({ noBaris, alasan: `${kosongWajib.map(k => sk.judul[k]).join(' & ')} kosong`, rec }); return; }
+                    const kk = imporKunci(tipe, rec[sk.kunci]);
+                    if (terlihat.has(kk)) { hasil.lewati.push({ noBaris, alasan: `${sk.judul[sk.kunci]} "${rec[sk.kunci]}" dobel di file (dipakai baris pertama)`, rec }); return; }
+                    terlihat.add(kk);
+                    const ada = dbMap.get(kk);
+                    if (!ada) { hasil.baru.push({ noBaris, rec }); return; }
+                    const perubahan = {};
+                    sk.kolom.forEach(k => {
+                        if (k === sk.kunci) return;
+                        if (rec[k] !== '' && rec[k] !== imporSel(ada[petaDB[k]])) perubahan[k] = { dari: imporSel(ada[petaDB[k]]), ke: rec[k] };
+                    });
+                    if (Object.keys(perubahan).length) hasil.ubah.push({ noBaris, rec, perubahan, kunciAsli: ada[petaDB[sk.kunci]] });
+                    else hasil.sama.push({ noBaris, rec });
+                });
+                imporHasil = hasil;
+                st.innerText = `${file.name}: ${mentah.length} baris dibaca.`;
+                imporTampilkanPratinjau();
+            } catch (e) {
+                st.innerText = '';
+                console.error(e);
+                tampilkanPesanError("Gagal membaca file Excel: " + ((e && e.message) || 'format tidak dikenali'));
+            }
+        }
+
+        function imporTampilkanPratinjau() {
+            const h = imporHasil; if (!h) return;
+            const sk = IMPOR_SKEMA[h.tipe];
+            const kartu = (angka, teks, warna) => `<div class="p-2.5 rounded-xl border ${warna} text-center"><div class="text-lg font-black">${angka}</div><div class="text-[10px] font-bold uppercase">${teks}</div></div>`;
+            document.getElementById('imporRingkasan').innerHTML =
+                kartu(h.baru.length, 'Baru ditambah', 'bg-emerald-50 border-emerald-300 text-emerald-800') +
+                kartu(h.ubah.length, 'Diperbarui', 'bg-amber-50 border-amber-300 text-amber-800') +
+                kartu(h.sama.length, 'Tidak berubah', 'bg-slate-50 border-slate-300 text-slate-600') +
+                kartu(h.lewati.length, 'Dilewati', 'bg-red-50 border-red-300 text-red-800');
+            const boxLewat = document.getElementById('imporDilewati');
+            if (h.lewati.length) {
+                boxLewat.innerHTML = '<b>Baris dilewati:</b><br>' + h.lewati.slice(0, 50).map(x => `Baris ${x.noBaris}: ${esc(x.alasan)}`).join('<br>') + (h.lewati.length > 50 ? `<br>...dan ${h.lewati.length - 50} lainnya` : '');
+                boxLewat.classList.remove('hidden');
+            } else boxLewat.classList.add('hidden');
+            document.getElementById('imporHeadTabel').innerHTML = '<th class="p-2 w-14">Baris</th><th class="p-2 w-24">Status</th>' + sk.kolom.map(k => `<th class="p-2">${sk.judul[k]}</th>`).join('');
+            const BATAS = 200;
+            const baris = h.baru.map(x => ({ ...x, st: 'baru' })).concat(h.ubah.map(x => ({ ...x, st: 'ubah' })));
+            document.getElementById('imporBodyTabel').innerHTML = baris.slice(0, BATAS).map(x => {
+                const badge = x.st === 'baru' ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Baru</span>' : '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Ubah</span>';
+                const sel = sk.kolom.map(k => {
+                    if (x.st === 'ubah' && x.perubahan[k]) return `<td class="p-2 bg-amber-50"><span class="line-through text-gray-400">${esc(x.perubahan[k].dari || '-')}</span> → <b>${esc(x.perubahan[k].ke)}</b></td>`;
+                    return `<td class="p-2">${esc(x.rec[k] || '-')}</td>`;
+                }).join('');
+                return `<tr><td class="p-2 text-gray-400">${x.noBaris}</td><td class="p-2">${badge}</td>${sel}</tr>`;
+            }).join('') || `<tr><td class="p-3 text-center text-gray-400" colspan="${sk.kolom.length + 2}">Tidak ada baris baru atau yang berubah.</td></tr>`;
+            document.getElementById('imporCatatanBatas').innerText = baris.length > BATAS ? `Pratinjau menampilkan ${BATAS} dari ${baris.length} baris, tetapi semuanya akan diproses.` : '';
+            document.getElementById('imporBtnTerapkan').disabled = baris.length === 0;
+            document.getElementById('imporProgres').innerText = '';
+            document.getElementById('imporPratinjau').classList.remove('hidden');
+        }
+
+        async function imporTerapkan() {
+            const h = imporHasil; if (!h) return;
+            const sk = IMPOR_SKEMA[h.tipe];
+            const total = h.baru.length + h.ubah.length;
+            if (total === 0) return;
+            if (!confirm(`Terapkan ke database?\n\n• ${h.baru.length} data ${sk.label.toLowerCase()} baru ditambahkan\n• ${h.ubah.length} data diperbarui\n\nTidak ada data yang dihapus.`)) return;
+            const btn = document.getElementById('imporBtnTerapkan');
+            const prog = document.getElementById('imporProgres');
+            btn.disabled = true;
+            let sukses = 0; const gagal = [];
+            const peta = h.petaDB;
+            const keDB = (rec) => { const o = {}; sk.kolom.forEach(k => { o[peta[k]] = rec[k]; }); return o; };
+            try {
+                // 1. tambah data baru, per 200 baris
+                for (let i = 0; i < h.baru.length; i += 200) {
+                    const potong = h.baru.slice(i, i + 200);
+                    prog.innerText = `Menambah data baru ${Math.min(i + 200, h.baru.length)}/${h.baru.length}...`;
+                    const { error } = await _supabase.from(sk.tabel).insert(potong.map(x => keDB(x.rec)));
+                    if (error) gagal.push(`Tambah baris ${potong[0].noBaris}-${potong[potong.length - 1].noBaris}: ${error.message}`);
+                    else sukses += potong.length;
+                }
+                // 2. perbarui data lama, 8 permintaan paralel
+                let selesai = 0;
+                const antrean = h.ubah.slice();
+                const pekerja = async () => {
+                    while (antrean.length) {
+                        const x = antrean.shift();
+                        const isi = {};
+                        Object.keys(x.perubahan).forEach(k => { isi[peta[k]] = x.perubahan[k].ke; });
+                        const { error } = await _supabase.from(sk.tabel).update(isi).eq(peta[sk.kunci], x.kunciAsli);
+                        if (error) gagal.push(`Ubah baris ${x.noBaris}: ${error.message}`); else sukses++;
+                        selesai++;
+                        if (selesai % 10 === 0 || antrean.length === 0) prog.innerText = `Memperbarui data lama ${selesai}/${h.ubah.length}...`;
+                    }
+                };
+                await Promise.all(Array.from({ length: Math.min(8, h.ubah.length) }, pekerja));
+            } catch (e) {
+                gagal.push((e && e.message) || 'kesalahan jaringan');
+            }
+            prog.innerText = '';
+            catatAuditLog(`Impor Excel data induk ${sk.label.toLowerCase()}: ${sukses} dari ${total} baris berhasil (baru ${h.baru.length}, ubah ${h.ubah.length}, gagal ${gagal.length})`);
+            try { await prahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8(); } catch (e) {}
+            btn.disabled = false;
+            if (gagal.length) {
+                tampilkanPesanError(`Selesai sebagian: ${sukses} dari ${total} baris berhasil.\n\nGagal:\n${gagal.slice(0, 5).join('\n')}${gagal.length > 5 ? `\n...dan ${gagal.length - 5} galat lain` : ''}\n\nBagian yang gagal bisa dicoba lagi dengan mengunggah file yang sama, karena data yang sudah masuk akan dilewati.`);
+                if (document.getElementById('imporFile').files.length) imporBacaFile(document.getElementById('imporFile'));
+            } else {
+                imporBatal();
+                tampilkanPesanError(`Berhasil: ${h.baru.length} data ${sk.label.toLowerCase()} baru ditambahkan dan ${h.ubah.length} data diperbarui.`);
+            }
+        }
+
         function switchTab(tabId) {
             // Penjagaan akses: tab Unknown Package hanya untuk petugas_full & superadmin
             if (tabId === 'navTabAnonim' && !bolehAksesAnonim()) {
@@ -2641,6 +3041,10 @@
             }
             // Tab Pengaturan Kop: hanya superadmin
             if (tabId === 'navTabKop' && !(userLoginAktif && userLoginAktif.role === 'superadmin')) {
+                tampilkanPesanError("Akses ditolak. Tab ini khusus Super Admin.");
+                return;
+            }
+            if (tabId === 'navTabImpor' && !(userLoginAktif && userLoginAktif.role === 'superadmin')) {
                 tampilkanPesanError("Akses ditolak. Tab ini khusus Super Admin.");
                 return;
             }
@@ -2654,6 +3058,7 @@
             document.getElementById('kontenTabAudit').classList.add('hidden');
             document.getElementById('kontenTabAnonim').classList.add('hidden');
             document.getElementById('kontenTabKop').classList.add('hidden');
+            document.getElementById('kontenTabImpor').classList.add('hidden');
             document.getElementById('kontenTabUsers').classList.add('hidden');
             if(tabId === 'navTabInput') document.getElementById('kontenTabInput').classList.remove('hidden');
             if(tabId === 'navTabInputGuru') { document.getElementById('kontenTabInputGuru').classList.remove('hidden'); setTimeout(()=> { document.getElementById('namaGuruInput').focus(); }, 50); }
@@ -2663,6 +3068,7 @@
             if(tabId === 'navTabAudit') { document.getElementById('kontenTabAudit').classList.remove('hidden'); perbaruiTampilanAuditLog(); }
             if(tabId === 'navTabAnonim') { document.getElementById('kontenTabAnonim').classList.remove('hidden'); muatDataAnonim(); }
             if(tabId === 'navTabKop') { document.getElementById('kontenTabKop').classList.remove('hidden'); bukaTabKop(); }
+            if(tabId === 'navTabImpor') { document.getElementById('kontenTabImpor').classList.remove('hidden'); imporGantiTipe(); }
             if(tabId === 'navTabUsers') document.getElementById('kontenTabUsers').classList.remove('hidden');
         }
     </script>
